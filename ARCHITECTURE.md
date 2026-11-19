@@ -32,19 +32,58 @@ Code points **downward**: `features → shared → core`, and `features → app/
 
 ## State management
 
-- All app state lives in `ChangeNotifier` classes under `app/providers/`, registered app-wide in `growboxProviders()` in `lib/main.dart` via `MultiProvider`. Screens use `context.watch<T>()` / `context.read<T>()`.
-- `growboxProviders()` is exported so the widget tests build the exact same dependency graph as production.
-- The product catalog is a special case: `ProductCatalog` (in `features/products/product_catalog.dart`) is a `ChangeNotifier` **singleton** that owns the product list. `ProductsProvider` subscribes to it and forwards notifications, so the list screen, the detail screen and CRUD operations always read and write the same source of truth.
+`provider` + `ChangeNotifier` — no Riverpod, Bloc or other state library. Screens read with `context.watch<T>()` / `select` and write through methods obtained with `context.read<T>()`.
 
-| Provider | Owns |
-| --- | --- |
-| `AuthProvider` | login / register / logout mock session |
-| `ProductsProvider` | product catalog (wraps the `ProductCatalog` singleton) |
-| `OrdersProvider` | order list, status filters, status updates |
-| `SalesProvider` | transactions, summary and period filters — all derived from the orders |
-| `StoreProvider` | store profile, open/close, opening hours and photos (`SharedPreferences`) |
-| `NotificationsProvider` | notifications (read / delete / clear) |
-| `ThemeProvider` | light / dark / system theme mode (`SharedPreferences`) |
+- Every app-wide notifier is created in `growboxProviders()` (`lib/main.dart`) and installed once with `MultiProvider`. The list is exported so the widget tests build the exact same dependency graph as production; **register any new app-wide notifier there**.
+- Most notifiers live in `app/providers/`; `ThemeProvider` is the exception, in `app/theme_provider.dart`.
+
+### The seven providers
+
+| Provider | Owns | Built from |
+| --- | --- | --- |
+| `AuthProvider` | the mock session (sign-in, register, sign-out) and the vendor identity the sidebar, Settings and store name read | — |
+| `ProductsProvider` | the product catalog — a thin façade over the `ProductCatalog` singleton that owns the list | `ProductCatalog.instance` |
+| `OrdersProvider` | the order list, status filters, per-row transition state, and each order's restore target | mock seed + `orders_state` in prefs |
+| `SalesProvider` | the Sales period chip; every transaction, revenue, earnings and chart number is computed on read | `OrdersProvider` (listens) |
+| `StoreProvider` | the store profile, open/closed, opening hours and the two photos | `AuthProvider` (listens) |
+| `NotificationsProvider` | the notification list and its read / delete / clear actions | — |
+| `ThemeProvider` | the light / dark / system `ThemeMode` | — |
+
+### Derived providers
+
+Two providers own no copy of their source data — they subscribe and forward notifications, so a consumer can never read a stale duplicate:
+
+- **`SalesProvider` ← `OrdersProvider`**: it takes the orders notifier in its constructor, `addListener`s to it and re-notifies its own listeners. Orders are the single source of truth: one `TransactionRecord` per order item, revenue from completed orders only, 10 % commission. The dashboard ring and the Sales page therefore cannot disagree.
+- **`StoreProvider` ← `AuthProvider`**: it listens for account changes. Until the vendor saves a store name of their own (`_hasOwnName`, set by a real rename or by loading `store_name`), the account's business name *is* the store name; after that the account never overwrites it.
+
+`ProductsProvider` is the same pattern one level down: `ProductCatalog` (in `features/products/product_catalog.dart`) is a `ChangeNotifier` **singleton** holding the list, and the provider forwards its notifications, so the list screen, the detail screen and CRUD all read and write one source of truth.
+
+### What is only local `setState`
+
+Anything the app should not remember, and that no other screen reads, stays in a `State` field instead of a provider:
+
+- **`MainLayout`** — sidebar collapsed, expanded-content reveal, pressed dock index, mobile nav index, dock visibility.
+- **Dashboard** — the chart range chip (`_selectedRange`) and the pull-to-refresh flag.
+- **Settings** — the selected tab.
+- **Products** — grid/list toggle, filter chip, tapped-card index, and the add/edit sheet's field controllers.
+- **Orders** — the bulk-selection set (`_selectedPending`) and the reject dialog / bulk bar visibility.
+- **Auth and onboarding** — loading flags, password visibility, terms checkbox, selected days, picked times, chosen file names.
+- **Shared widgets** — hover/press states in `GrowboxButton` and the table action widget.
+
+### What actually persists
+
+`SharedPreferences` is the only storage. Only these keys survive a restart:
+
+| Key | Written by | Holds |
+| --- | --- | --- |
+| `theme_mode` | `ThemeProvider` | index into `ThemeMode.values` (system / light / dark) |
+| `store_name` | `StoreProvider` | the vendor's own store name; its presence is what pins the name to the store |
+| `store_operating_days` | `StoreProvider.updateOpeningHours` (and onboarding) | `List<String>` of the days the store is open |
+| `store_open_time` / `store_close_time` | same | that day's opening and closing time |
+| `store_logo_url` / `store_banner_url` | `StoreProvider.updateStore` | base64 data URLs (they keep a pick working on web and desktop) |
+| `orders_state` | `OrdersProvider` | JSON overlay of each order's decided status, rejection note and restore target, replayed over the mock seed on launch |
+
+Everything else — the catalog, notifications, the auth session — is in-memory mock data and resets on restart. Reads are lazy: `StoreProvider.loadFromPrefs()` runs once, and the splash awaits only opening the store, not these reads.
 
 ## Routing
 
@@ -74,7 +113,7 @@ Back-press behavior is handled centrally:
 - **Models** (`data/models/`) are plain immutable Dart classes — `Order` / `OrderItem`, `Store`, `TransactionRecord`, `SalesSummary`, `SalesByPeriod`, `NotificationItem` — with `copyWith` helpers where mutation is needed.
 - **Mock data** (`data/mock/`) seeds orders, notifications, transactions and the store profile; `MockImages` maps product/category names to bundled assets under `assets/images/produce/`.
 - **No repository layer yet.** Providers hold the mock data themselves, or derive it: `SalesProvider` builds every number from `OrdersProvider`, so the Sales page and the dashboard cannot disagree. Providers are the seam where HTTP calls will later plug in, which keeps the change off the screens.
-- **Persistence**: `SharedPreferences` holds everything that survives a restart: `theme_mode` (the System/Light/Dark index), the vendor's own `store_name` plus `store_operating_days` / `store_open_time` / `store_close_time`, and the two store photos as base64 data URLs under `store_logo_url` / `store_banner_url` (data URLs keep a pick working on web and desktop). `StoreProvider.loadFromPrefs()` reads them lazily, once; the splash awaits only opening the store, not these reads.
+- **Persistence**: `SharedPreferences` holds everything that survives a restart — the full key list lives in *State management → What actually persists* above, so update it there rather than here. `StoreProvider.loadFromPrefs()` reads the store values lazily, once; the splash awaits only opening the store, not these reads.
 
 ## Feature screens
 
