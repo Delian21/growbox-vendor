@@ -13,8 +13,9 @@ splash. The splash plays its logo animation for at least one second and waits fo
 `SharedPreferences` to open (giving up after 5 s either way), then hands over to `/login`.
 Every signed-in screen lives under one `ShellRoute` wrapped in `MainLayout`, which draws
 the sidebar, header and bottom dock around it. Nothing is fetched: screens read from the
-providers, which are seeded from `lib/data/mock/`. Only the theme mode, the store profile
-and the two store photos survive a restart.
+providers, which seed from `lib/data/mock/` (the demo orders are built inside
+`OrdersProvider`). Only the theme mode, the store profile, the two store photos and the
+decided order statuses (`orders_state`) survive a restart.
 
 If you only need to change one thing:
 
@@ -41,10 +42,10 @@ If you only need to change one thing:
 
 - **Authentication flow** — login, registration, email verification, forgot/reset password, plus pending-approval and suspended-store states.
 - **Store onboarding** — a 4-step wizard (business info → contact details → verification → success).
-- **Dashboard** — key metrics and a weekly sales trend chart.
+- **Dashboard** — key metrics, a category ring, and a sales trend chart with All / 7-day / 14-day / 30-day ranges.
 - **Products** — browse, search, add, edit and delete produce with bundled stock photos and low-stock indicators.
 - **Orders** — filterable list across the full lifecycle (pending → accepted → preparing → ready → completed / cancelled) with an order-details screen.
-- **Sales** — summary cards, per-transaction history, and a weekly bar chart with today / week / month / all filters.
+- **Sales** — summary cards, per-transaction history, and a bar chart (hourly for *Today*, daily otherwise) with today / week / month / all filters.
 - **Store management** — open/close toggle, profile editing, and operating hours (persisted locally).
 - **Notifications** — unread badges, mark-as-read, delete and clear all.
 - **Settings & help** — light/dark/system theme (persisted) and a help & support screen.
@@ -60,6 +61,7 @@ If you only need to change one thing:
 | Charts | [fl_chart](https://pub.dev/packages/fl_chart) |
 | Local persistence | [shared_preferences](https://pub.dev/packages/shared_preferences) |
 | Imagery | [image_picker](https://pub.dev/packages/image_picker) + bundled assets |
+| Image processing | [image](https://pub.dev/packages/image) — decode, resize and JPEG-encode the store photos |
 | Animations | [flutter_staggered_animations](https://pub.dev/packages/flutter_staggered_animations) |
 
 ## Getting started
@@ -84,13 +86,8 @@ Build for production web:
 flutter build web
 ```
 
-`serve_verify.js` at the project root is a throwaway static server for spot-checking the release web build:
-
-```bash
-node serve_verify.js   # serves build/web at http://127.0.0.1:18080
-```
-
-It can be deleted once no longer needed.
+`build/web` is a plain static bundle — serve it with any static file server to
+spot-check the release build locally.
 
 ## Project structure
 

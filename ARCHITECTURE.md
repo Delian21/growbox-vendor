@@ -111,14 +111,14 @@ Back-press behavior is handled centrally:
 ## Data layer
 
 - **Models** (`data/models/`) are plain immutable Dart classes — `Order` / `OrderItem`, `Store`, `TransactionRecord`, `SalesSummary`, `SalesByPeriod`, `NotificationItem` — with `copyWith` helpers where mutation is needed.
-- **Mock data** (`data/mock/`) seeds orders, notifications, transactions and the store profile; `MockImages` maps product/category names to bundled assets under `assets/images/produce/`.
+- **Mock data** — `data/mock/` holds the notification and store seeds plus `MockImages` (product/category names → bundled assets under `assets/images/produce/`). Demo orders are built by `OrdersProvider._loadMockOrders()`, and transactions are derived from orders rather than seeded.
 - **No repository layer yet.** Providers hold the mock data themselves, or derive it: `SalesProvider` builds every number from `OrdersProvider`, so the Sales page and the dashboard cannot disagree. Providers are the seam where HTTP calls will later plug in, which keeps the change off the screens.
 - **Persistence**: `SharedPreferences` holds everything that survives a restart — the full key list lives in *State management → What actually persists* above, so update it there rather than here. `StoreProvider.loadFromPrefs()` reads the store values lazily, once; the splash awaits only opening the store, not these reads.
 
 ## Feature screens
 
 - **Auth / onboarding** — full-screen flows with mock validation (e.g. password-length check) and a simulated network delay.
-- **Dashboard** — summary cards plus an `fl_chart` line chart fed by mock sales.
+- **Dashboard** — summary cards, a category ring and an `fl_chart` trend chart, all read from `SalesProvider` (which derives from `OrdersProvider`), with All / 7-day / 14-day / 30-day ranges.
 - **Products** — searchable catalog grid with staggered animations, add/edit sheet, delete confirmation, and image picking via `image_picker`.
 - **Orders** — filterable list with status chips and an order-details screen; status transitions call `OrdersProvider.updateOrderStatus`.
 - **Sales** — summary, transaction history, `fl_chart` bar chart, and today / week / month / all filters via `SalesProvider.setPeriod`.
