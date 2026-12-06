@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/constants/app_colors.dart';
+
 /// How long the splash stays up even when startup is instant. The logo
 /// animation below runs for 800ms, so it finishes inside this window and the
 /// vendor is never waiting on it.
@@ -108,7 +110,7 @@ class _SplashScreenState extends State<SplashScreen>
           child: Container(
             width: double.infinity,
             height: double.infinity,
-            color: const Color(0xFF1B7A2B),
+            color: AppColors.primary,
             child: const Center(
               child: Padding(
                 padding: EdgeInsets.all(48),
