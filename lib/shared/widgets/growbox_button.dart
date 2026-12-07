@@ -64,31 +64,35 @@ class _GrowboxButtonState extends State<GrowboxButton>
     super.dispose();
   }
 
-  // ── Emerald palette per state ──
-  static const Color _defaultBg = Color(0xFF1A7F50);
-  static const Color _defaultFg = Colors.white;
-  static const Color _hoverBg = Color(0xFF22A064);
-  static const Color _hoverFg = Colors.white;
-  static const Color _pressedBg = Color(0xFF14603A);
-  static const Color _pressedFg = Colors.white;
-  static const Color _disabledBg = Color(0xFFC8D4C8);
-  static const Color _disabledFg = Color(0xFF94A494);
+  // ── Palette per state ──
+  // Every colour here is an AppColors token, so the button follows the brand
+  // automatically. No literals: a hard-coded copy is exactly what let the
+  // button stay emerald after the palette moved to the customer app's green.
+  static const Color _defaultBg = AppColors.primary;
+  static const Color _defaultFg = AppColors.textOnPrimary;
+  static const Color _hoverBg = AppColors.primaryLight;
+  static const Color _hoverFg = AppColors.textOnPrimary;
+  static const Color _pressedBg = AppColors.primaryDark;
+  static const Color _pressedFg = AppColors.textOnPrimary;
+  static const Color _disabledBg = AppColors.disabledSurface;
+  static const Color _disabledFg = AppColors.disabledText;
 
   // ── Secondary palette ──
-  static const Color _secondaryBg = Color(0xFFE8F5EE);
-  static const Color _secondaryFg = Color(0xFF1A7F50);
-  static const Color _secondaryHoverBg = Color(0xFFD4EDDE);
-  static const Color _secondaryPressedBg = Color(0xFFC0E4CE);
-  static const Color _secondaryDisabledBg = Color(0xFFF0F3F0);
-  static const Color _secondaryDisabledFg = Color(0xFF94A494);
+  static const Color _secondaryBg = AppColors.primarySurface;
+  static const Color _secondaryFg = AppColors.primary;
+  static const Color _secondaryHoverBg = AppColors.secondaryHoverSurface;
+  static const Color _secondaryPressedBg = AppColors.secondaryPressedSurface;
+  static const Color _secondaryDisabledBg =
+      AppColors.secondaryDisabledSurface;
+  static const Color _secondaryDisabledFg = AppColors.disabledText;
 
   // ── Danger palette ──
-  static const Color _dangerBg = Color(0xFFDC2626);
-  static const Color _dangerFg = Colors.white;
-  static const Color _dangerHoverBg = Color(0xFFC41E1E);
-  static const Color _dangerPressedBg = Color(0xFFAB1818);
-  static const Color _dangerDisabledBg = Color(0xFFF0A8A8);
-  static const Color _dangerDisabledFg = Color(0xFFB48880);
+  static const Color _dangerBg = AppColors.error;
+  static const Color _dangerFg = AppColors.textOnPrimary;
+  static const Color _dangerHoverBg = AppColors.errorHover;
+  static const Color _dangerPressedBg = AppColors.errorPressed;
+  static const Color _dangerDisabledBg = AppColors.errorDisabledSurface;
+  static const Color _dangerDisabledFg = AppColors.errorDisabledText;
 
   ({Color bg, Color fg}) get _colors {
     if (!_isEnabled) {
