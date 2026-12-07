@@ -102,7 +102,18 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    // The splash follows the theme, so it hands over from the HTML loading
+    // screen (which follows prefers-color-scheme) without changing colour:
+    // brand green in light, the dark background in dark. Painting the Scaffold
+    // the same colour matters because the fade below starts at opacity 0 —
+    // otherwise the first frame shows the Scaffold's own background (near
+    // white in light mode) before the green fades in.
+    final background =
+        Theme.of(context).brightness == Brightness.dark
+            ? AppColors.darkBackground
+            : AppColors.primary;
     return Scaffold(
+      backgroundColor: background,
       body: FadeTransition(
         opacity: _fadeAnimation,
         child: ScaleTransition(
@@ -110,7 +121,7 @@ class _SplashScreenState extends State<SplashScreen>
           child: Container(
             width: double.infinity,
             height: double.infinity,
-            color: AppColors.primary,
+            color: background,
             child: const Center(
               child: Padding(
                 padding: EdgeInsets.all(48),
