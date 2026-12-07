@@ -66,8 +66,8 @@ class _GrowboxButtonState extends State<GrowboxButton>
 
   // ── Palette per state ──
   // Every colour here is an AppColors token, so the button follows the brand
-  // automatically. No literals: a hard-coded copy is exactly what let the
-  // button stay emerald after the palette moved to the customer app's green.
+  // automatically. No literals: a hard-coded copy is exactly what left the
+  // button a shade behind when the palette moved to the customer app's green.
   static const Color _defaultBg = AppColors.primary;
   static const Color _defaultFg = AppColors.textOnPrimary;
   static const Color _hoverBg = AppColors.primaryLight;

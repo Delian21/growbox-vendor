@@ -4,7 +4,7 @@ import '../../core/constants/app_dimensions.dart';
 
 /// Visual treatment for a compact in-table action.
 enum GrowboxTableActionVariant {
-  /// Solid emerald fill — the primary row action (Accept).
+  /// Solid brand-green fill — the primary row action (Accept).
   solid,
 
   /// Transparent fill with a 1px error border — the ghost alternative
@@ -13,7 +13,7 @@ enum GrowboxTableActionVariant {
 
   /// Quiet theme border with a secondary label — a non-destructive action
   /// on a read-only table (the Sales transaction "View"), which must
-  /// neither borrow the destructive red nor claim the emerald decision
+  /// neither borrow the destructive red nor claim the brand-green decision
   /// signal. Hover turns it primary-tinted so it still reads as clickable.
   neutral,
 }
@@ -28,8 +28,8 @@ enum GrowboxTableActionVariant {
 ///
 /// Hover is theme-aware and the cursor switches to a pointer, so rows read
 /// as clickable on desktop in BOTH themes: light deepens the fill for
-/// depth, dark washes the shared surface tint over it (a flat emerald on a
-/// dark card barely moves). Without a pointer over it, the rendering is
+/// depth, dark washes the shared surface tint over it (a flat brand green
+/// on a dark card barely moves). Without a pointer over it, the rendering is
 /// exactly the old stateless button.
 class GrowboxTableAction extends StatefulWidget {
   final String label;

@@ -25,7 +25,7 @@ import 'load_roboto.dart';
 ///    empty, so every column keeps its x offset across all rows.
 /// 4. At narrow widths the Time column is dropped BEFORE the action can
 ///    shrink: the button keeps its intrinsic width in the fixed slot.
-/// 5. The same geometry and solid emerald action hold in dark mode.
+/// 5. The same geometry and solid brand-green action hold in dark mode.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -105,7 +105,7 @@ void main() {
         reason: 'height/padding must match the Orders table button');
     final decoration = container.decoration! as BoxDecoration;
     expect(decoration.color, AppColors.primary,
-        reason: 'solid emerald fill, not a pale status-twin');
+        reason: 'solid brand-green fill, not a pale status-twin');
     expect(decoration.borderRadius, BorderRadius.circular(AppDimensions.radiusMd));
     final label = tester.widget<Text>(find.descendant(
       of: find.byType(GrowboxTableAction).first,
@@ -172,7 +172,7 @@ void main() {
     expect(find.text('Time'), findsOneWidget,
         reason: 'wide content keeps Time in dark mode too');
 
-    // The action stays the full-strength solid emerald on dark surfaces.
+    // The action stays the full-strength solid brand green on dark surfaces.
     final actions = tester.widgetList<GrowboxTableAction>(
         find.byType(GrowboxTableAction));
     expect(actions, hasLength(2));

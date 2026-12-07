@@ -448,7 +448,7 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('solid: resting emerald in both themes, hover moves the fill',
+    testWidgets('solid: resting brand green in both themes, hover moves the fill',
         (tester) async {
       final pointer = await addParkedMouse(tester);
       for (final brightness in [Brightness.light, Brightness.dark]) {
@@ -460,7 +460,7 @@ void main() {
         // round would still render the previous brightness for a frame.
         await tester.pumpAndSettle();
         expect(actionDecoration(tester).color, AppColors.primary,
-            reason: 'resting fill stays the shared emerald in $brightness');
+            reason: 'resting fill stays the shared brand green in $brightness');
 
         await hoverOn(tester, pointer);
         expect(actionDecoration(tester).color, isNot(AppColors.primary),

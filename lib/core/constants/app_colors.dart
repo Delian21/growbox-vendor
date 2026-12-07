@@ -4,7 +4,7 @@ class AppColors {
   AppColors._();
 
   // ══════════════════════════════════════════════
-  // ── PRIMARY — Emerald Green ──
+  // ── PRIMARY — Brand Green ──
   // ══════════════════════════════════════════════
   static const Color primary = Color(0xFF1C4815);
   static const Color primaryLight = Color(0xFF3B952D);
@@ -93,12 +93,6 @@ class AppColors {
   static const Color completedOnDark = Color(0xFF4ADE80);
   static const Color cancelledOnDark = Color(0xFFF87171);
 
-  // ── Chart Colors ──
-  static const Color chartGreen = Color(0xFF1C4815);
-  static const Color chartGreenLight = Color(0xFF7CD36F);
-  static const Color chartBlue = Color(0xFF2563EB);
-  static const Color chartOrange = Color(0xFFE07B39);
-
   // ── Glassmorphism ──
   static const Color glassLight = Color(0xB3FDFCFA);
   static const Color glassDark = Color(0xB3121612);
@@ -120,16 +114,13 @@ class AppColors {
   static const Color darkTextSecondary = Color(0xFFA8B0A5);
   static const Color darkTextTertiary = Color(0xFF6B7569);
 
-  // ── Dark Accent — Emerald ──
+  // ── Dark Accent — Brand Green ──
   static const Color darkPrimary = Color(0xFF9AEB8D);
   static const Color darkPrimarySurface = Color(0xFF14330F);
 
   // ── Dark Accent — Terracotta ──
   static const Color darkAccent = Color(0xFFF09060);
   static const Color darkAccentSurface = Color(0xFF2A1A12);
-
-  // ── Dark Card Sheen ──
-  static const Color darkCardSheen = Color(0xFF1E2E1A);
 
   // ── Dark Elevation Shadows ──
   static const Color darkShadow = Color(0x200A120A);

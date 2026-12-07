@@ -311,7 +311,7 @@ void main() {
     expect((headerRight - buttonRight).abs(), lessThan(4),
         reason: 'Actions heading is right-aligned over the button');
 
-    // Read-only rows get the neutral action: never Accept-emerald and
+    // Read-only rows get the neutral action: never Accept-green and
     // never Reject-red.
     expect(views.first.label, 'View');
     expect(
