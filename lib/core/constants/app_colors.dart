@@ -6,10 +6,25 @@ class AppColors {
   // ══════════════════════════════════════════════
   // ── PRIMARY — Emerald Green ──
   // ══════════════════════════════════════════════
-  static const Color primary = Color(0xFF1A7F50);
-  static const Color primaryLight = Color(0xFF22A064);
-  static const Color primaryDark = Color(0xFF14603A);
-  static const Color primarySurface = Color(0xFFE8F5EE);
+  static const Color primary = Color(0xFF1C4815);
+  static const Color primaryLight = Color(0xFF3B952D);
+  static const Color primaryDark = Color(0xFF112C0C);
+  static const Color primarySurface = Color(0xFFE4F3E2);
+
+  // ── Control states ──
+  // Non-brand steps the components need: neutral disabled greys, the darker
+  // steps of the destructive colour, and the two tints below `primarySurface`.
+  // Anything green in a control should use the primary family above, never a
+  // literal — that is what let the GrowboxButton drift when the brand moved.
+  static const Color disabledSurface = Color(0xFFC8D4C8);
+  static const Color disabledText = Color(0xFF94A494);
+  static const Color secondaryHoverSurface = Color(0xFFD6EBD0);
+  static const Color secondaryPressedSurface = Color(0xFFC6E2BE);
+  static const Color secondaryDisabledSurface = Color(0xFFF0F3F0);
+  static const Color errorHover = Color(0xFFC41E1E);
+  static const Color errorPressed = Color(0xFFAB1818);
+  static const Color errorDisabledSurface = Color(0xFFF0A8A8);
+  static const Color errorDisabledText = Color(0xFFB48880);
 
   // ── Accent — Terracotta Orange ──
   static const Color accent = Color(0xFFE07B39);
@@ -79,8 +94,8 @@ class AppColors {
   static const Color cancelledOnDark = Color(0xFFF87171);
 
   // ── Chart Colors ──
-  static const Color chartGreen = Color(0xFF1A7F50);
-  static const Color chartGreenLight = Color(0xFF6DD5A0);
+  static const Color chartGreen = Color(0xFF1C4815);
+  static const Color chartGreenLight = Color(0xFF7CD36F);
   static const Color chartBlue = Color(0xFF2563EB);
   static const Color chartOrange = Color(0xFFE07B39);
 
@@ -106,8 +121,8 @@ class AppColors {
   static const Color darkTextTertiary = Color(0xFF6B7569);
 
   // ── Dark Accent — Emerald ──
-  static const Color darkPrimary = Color(0xFF34D399);
-  static const Color darkPrimarySurface = Color(0xFF132E1F);
+  static const Color darkPrimary = Color(0xFF9AEB8D);
+  static const Color darkPrimarySurface = Color(0xFF14330F);
 
   // ── Dark Accent — Terracotta ──
   static const Color darkAccent = Color(0xFFF09060);

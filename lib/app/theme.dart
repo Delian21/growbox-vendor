@@ -129,7 +129,8 @@ class GrowboxTheme {
         seedColor: AppColors.darkPrimary,
         brightness: Brightness.dark,
         primary: AppColors.darkPrimary,
-        onPrimary: Colors.white,
+        // The dark-theme primary is a light green, so its label must be dark.
+        onPrimary: AppColors.darkBackground,
         secondary: AppColors.brandOrange,
         surface: AppColors.darkSurface,
         onSurface: AppColors.darkTextPrimary,
@@ -179,7 +180,7 @@ class GrowboxTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.darkPrimary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.darkBackground,
           elevation: 0,
           shadowColor: AppColors.darkPrimary.withAlpha(50),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
