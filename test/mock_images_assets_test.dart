@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:growbox_vendor/data/mock/mock_images.dart';
+import 'package:frenlo_vendor/data/mock/mock_images.dart';
 
 void main() {
   group('MockImages asset paths', () {

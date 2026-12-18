@@ -4,15 +4,15 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:growbox_vendor/main.dart';
-import 'package:growbox_vendor/app/providers/orders_provider.dart';
-import 'package:growbox_vendor/app/providers/sales_provider.dart';
-import 'package:growbox_vendor/app/router.dart';
-import 'package:growbox_vendor/core/constants/app_colors.dart';
-import 'package:growbox_vendor/data/models/order.dart';
-import 'package:growbox_vendor/features/orders/order_details_screen.dart';
-import 'package:growbox_vendor/features/sales/sales_screen.dart';
-import 'package:growbox_vendor/shared/widgets/growbox_table_action.dart';
+import 'package:frenlo_vendor/main.dart';
+import 'package:frenlo_vendor/app/providers/orders_provider.dart';
+import 'package:frenlo_vendor/app/providers/sales_provider.dart';
+import 'package:frenlo_vendor/app/router.dart';
+import 'package:frenlo_vendor/core/constants/app_colors.dart';
+import 'package:frenlo_vendor/data/models/order.dart';
+import 'package:frenlo_vendor/features/orders/order_details_screen.dart';
+import 'package:frenlo_vendor/features/sales/sales_screen.dart';
+import 'package:frenlo_vendor/shared/widgets/growbox_table_action.dart';
 
 import 'load_roboto.dart';
 

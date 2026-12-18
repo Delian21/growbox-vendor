@@ -475,7 +475,7 @@ class _MainLayoutState extends State<MainLayout> with TickerProviderStateMixin {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
                 child: Image.asset(
-                  'assets/images/growbox_logo.png',
+                  'assets/images/frenlo_logo.png',
                   fit: BoxFit.contain,
                 ),
               ),

@@ -1,4 +1,4 @@
-package com.growbox.growbox_vendor
+package com.frenlo.frenlo_vendor
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -4,15 +4,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:growbox_vendor/main.dart';
-import 'package:growbox_vendor/app/providers/orders_provider.dart';
-import 'package:growbox_vendor/app/providers/products_provider.dart';
-import 'package:growbox_vendor/app/providers/sales_provider.dart';
-import 'package:growbox_vendor/app/router.dart';
-import 'package:growbox_vendor/core/utils/formatters.dart';
-import 'package:growbox_vendor/data/models/order.dart';
-import 'package:growbox_vendor/features/dashboard/dashboard_screen.dart';
-import 'package:growbox_vendor/shared/widgets/growbox_card.dart';
+import 'package:frenlo_vendor/main.dart';
+import 'package:frenlo_vendor/app/providers/orders_provider.dart';
+import 'package:frenlo_vendor/app/providers/products_provider.dart';
+import 'package:frenlo_vendor/app/providers/sales_provider.dart';
+import 'package:frenlo_vendor/app/router.dart';
+import 'package:frenlo_vendor/core/utils/formatters.dart';
+import 'package:frenlo_vendor/data/models/order.dart';
+import 'package:frenlo_vendor/features/dashboard/dashboard_screen.dart';
+import 'package:frenlo_vendor/shared/widgets/growbox_card.dart';
 
 import 'load_roboto.dart';
 

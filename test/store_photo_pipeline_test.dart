@@ -7,11 +7,11 @@ import 'package:image/image.dart' as img;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:growbox_vendor/app/providers/store_provider.dart';
-import 'package:growbox_vendor/app/router.dart';
-import 'package:growbox_vendor/features/store/store_screen.dart';
-import 'package:growbox_vendor/main.dart';
-import 'package:growbox_vendor/shared/utils/store_photo_compression.dart';
+import 'package:frenlo_vendor/app/providers/store_provider.dart';
+import 'package:frenlo_vendor/app/router.dart';
+import 'package:frenlo_vendor/features/store/store_screen.dart';
+import 'package:frenlo_vendor/main.dart';
+import 'package:frenlo_vendor/shared/utils/store_photo_compression.dart';
 
 import 'load_roboto.dart';
 

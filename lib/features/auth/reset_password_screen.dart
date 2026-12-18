@@ -81,7 +81,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         children: [
                           // ── Logo ──
                           Image.asset(
-                            'assets/images/growbox_logo.png',
+                            'assets/images/frenlo_logo.png',
                             width: 140,
                             height: 140,
                             fit: BoxFit.contain,

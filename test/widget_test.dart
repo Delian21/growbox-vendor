@@ -6,9 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:growbox_vendor/main.dart';
-import 'package:growbox_vendor/features/auth/login_screen.dart';
-import 'package:growbox_vendor/features/splash/splash_screen.dart';
+import 'package:frenlo_vendor/main.dart';
+import 'package:frenlo_vendor/features/auth/login_screen.dart';
+import 'package:frenlo_vendor/features/splash/splash_screen.dart';
 
 void main() {
   testWidgets('App boots into the splash screen and reaches login within 1s',

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:growbox_vendor/app/providers/orders_provider.dart';
-import 'package:growbox_vendor/data/models/order.dart';
+import 'package:frenlo_vendor/app/providers/orders_provider.dart';
+import 'package:frenlo_vendor/data/models/order.dart';
 
 /// Only the fields the sort reads matter here, so the factory stays tiny.
 Order order(String id, OrderStatus status, Duration age) => Order(

@@ -126,7 +126,7 @@ class _SplashScreenState extends State<SplashScreen>
               child: Padding(
                 padding: EdgeInsets.all(48),
                 child: Image(
-                  image: AssetImage('assets/images/growbox_logo.png'),
+                  image: AssetImage('assets/images/frenlo_logo.png'),
                   fit: BoxFit.contain,
                 ),
               ),

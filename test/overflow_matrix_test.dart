@@ -3,10 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:growbox_vendor/app/router.dart';
-import 'package:growbox_vendor/main.dart';
-import 'package:growbox_vendor/shared/layouts/main_layout.dart';
-import 'package:growbox_vendor/shared/widgets/growbox_button.dart';
+import 'package:frenlo_vendor/app/router.dart';
+import 'package:frenlo_vendor/main.dart';
+import 'package:frenlo_vendor/shared/layouts/main_layout.dart';
+import 'package:frenlo_vendor/shared/widgets/growbox_button.dart';
 
 import 'load_roboto.dart';
 

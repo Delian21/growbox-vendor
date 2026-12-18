@@ -92,7 +92,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         children: [
                           // ── Logo ──
                           Image.asset(
-                            'assets/images/growbox_logo_light.png',
+                            'assets/images/frenlo_logo_light.png',
                             width: 140,
                             height: 140,
                             fit: BoxFit.contain,

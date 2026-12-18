@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.growbox" "\0"
-            VALUE "FileDescription", "growbox_vendor" "\0"
+            VALUE "CompanyName", "com.frenlo" "\0"
+            VALUE "FileDescription", "frenlo_vendor" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "growbox_vendor" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.growbox. All rights reserved." "\0"
-            VALUE "OriginalFilename", "growbox_vendor.exe" "\0"
-            VALUE "ProductName", "growbox_vendor" "\0"
+            VALUE "InternalName", "frenlo_vendor" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.frenlo. All rights reserved." "\0"
+            VALUE "OriginalFilename", "frenlo_vendor.exe" "\0"
+            VALUE "ProductName", "frenlo_vendor" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

@@ -90,7 +90,7 @@ class OnboardingLayout extends StatelessWidget {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
                     child: Image.asset(
-                      isDark ? 'assets/images/growbox_logo.png' : 'assets/images/growbox_logo_light.png',
+                      isDark ? 'assets/images/frenlo_logo.png' : 'assets/images/frenlo_logo_light.png',
                       width: 56,
                       height: 56,
                       fit: BoxFit.contain,

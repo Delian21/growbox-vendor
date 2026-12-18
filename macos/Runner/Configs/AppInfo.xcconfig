@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = growbox_vendor
+PRODUCT_NAME = frenlo_vendor
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.growbox.growboxVendor
+PRODUCT_BUNDLE_IDENTIFIER = com.frenlo.growboxVendor
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.growbox. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 com.frenlo. All rights reserved.

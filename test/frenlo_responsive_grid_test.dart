@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:growbox_vendor/shared/widgets/growbox_responsive_grid.dart';
+import 'package:frenlo_vendor/shared/widgets/growbox_responsive_grid.dart';
 
 Widget _host(List<ResponsiveGridItem> items) {
   return MaterialApp(

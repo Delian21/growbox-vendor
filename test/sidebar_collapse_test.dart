@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:growbox_vendor/core/constants/app_dimensions.dart';
-import 'package:growbox_vendor/main.dart';
-import 'package:growbox_vendor/shared/layouts/main_layout.dart';
+import 'package:frenlo_vendor/core/constants/app_dimensions.dart';
+import 'package:frenlo_vendor/main.dart';
+import 'package:frenlo_vendor/shared/layouts/main_layout.dart';
 
 /// Nav labels that appear ONLY in the sidebar at /dashboard — "Dashboard"
 /// is skipped because the header title repeats it.

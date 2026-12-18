@@ -69,7 +69,7 @@ If you only need to change one thing:
 Prerequisites: Flutter SDK with Dart `^3.13.0`.
 
 ```bash
-cd growbox_vendor
+cd frenlo_vendor
 flutter pub get
 flutter run      # pick a device / platform
 ```

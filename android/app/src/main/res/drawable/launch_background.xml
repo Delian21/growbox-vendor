@@ -2,7 +2,7 @@
 <!-- GROWBOX Vendor splash screen -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Background: GROWBOX green -->
-    <item android:drawable="@color/growbox_splash_bg" />
+    <item android:drawable="@color/frenlo_splash_bg" />
 
     <!-- Centered eco icon -->
     <item>
