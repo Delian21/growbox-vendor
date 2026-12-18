@@ -47,7 +47,7 @@ void main() {
     // Two words → two initials (AuthProvider's real business name).
     expect(MainLayout.vendorInitials('Farm Fresh Enterprises'), 'FF');
     // One word → its single initial.
-    expect(MainLayout.vendorInitials('Frenlo'), 'G');
+    expect(MainLayout.vendorInitials('Frenlo'), 'F');
     // Empty / whitespace / missing → a neutral fallback, never a blank avatar.
     expect(MainLayout.vendorInitials(''), '?');
     expect(MainLayout.vendorInitials('   '), '?');
