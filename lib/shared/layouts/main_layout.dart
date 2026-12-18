@@ -164,7 +164,7 @@ class _MainLayoutState extends State<MainLayout> with TickerProviderStateMixin {
         context: context,
         builder: (ctx) => AlertDialog(
           title: const Text('Exit App'),
-          content: const Text('Are you sure you want to exit GROWBOX Vendor?'),
+          content: const Text('Are you sure you want to exit Frenlo Vendor?'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
@@ -502,7 +502,7 @@ class _MainLayoutState extends State<MainLayout> with TickerProviderStateMixin {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   const Text(
-                                    'GROWBOX',
+                                    'FRENLO',
                                     maxLines: 1,
                                     softWrap: false,
                                     overflow: TextOverflow.ellipsis,

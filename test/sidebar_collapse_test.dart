@@ -151,7 +151,7 @@ void main() {
     expect(expanded.width, 52, reason: 'expanded keeps the full-size mark');
     expect(expanded.left, AppDimensions.lg,
         reason: 'expanded mark should start at the rail padding, not centred');
-    expect(find.text('GROWBOX'), findsOneWidget);
+    expect(find.text('FRENLO'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.keyboard_arrow_left));
     // Every frame of the shrink must stay clean, so the 52 → 40 badge and the
@@ -177,7 +177,7 @@ void main() {
       lessThanOrEqualTo(AppDimensions.sidebarCollapsedWidth - 16),
       reason: 'the mark must keep at least 8px of margin on each side',
     );
-    expect(find.text('GROWBOX'), findsNothing,
+    expect(find.text('FRENLO'), findsNothing,
         reason: 'collapsed rail shows the mark only, with no wordmark');
   });
 

@@ -98,7 +98,7 @@ class OnboardingLayout extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'GROWBOX',
+                    'FRENLO',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,

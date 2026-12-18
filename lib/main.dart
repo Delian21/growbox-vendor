@@ -55,7 +55,7 @@ class FrenloApp extends StatelessWidget {
     final themeProvider = context.watch<ThemeProvider>();
 
     return MaterialApp.router(
-      title: 'GROWBOX Vendor',
+      title: 'Frenlo Vendor',
       debugShowCheckedModeBanner: false,
       theme: FrenloTheme.lightTheme,
       darkTheme: FrenloTheme.darkTheme,
@@ -164,7 +164,7 @@ class _RootPopScopeState extends State<RootPopScope> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Exit App'),
-        content: const Text('Are you sure you want to exit GROWBOX Vendor?'),
+        content: const Text('Are you sure you want to exit Frenlo Vendor?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),

@@ -131,7 +131,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           // ── Email ──
                           FrenloTextField(
                             label: 'Email Address',
-                            hint: 'vendor@growbox.com',
+                            hint: 'vendor@frenlo.com',
                             controller: _emailController,
                             keyboardType: TextInputType.emailAddress,
                             suggestEmailDomains: true,

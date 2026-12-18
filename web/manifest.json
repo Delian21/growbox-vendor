@@ -1,11 +1,11 @@
 {
-    "name": "Growbox Vendor Portal",
-    "short_name": "Growbox",
+    "name": "Frenlo Vendor Portal",
+    "short_name": "Frenlo",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#1C4815",
     "theme_color": "#1C4815",
-    "description": "Vendor portal for the Growbox agricultural marketplace — manage your store, products, orders and sales.",
+    "description": "Vendor portal for the Frenlo agricultural marketplace — manage your store, products, orders and sales.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- GROWBOX Vendor splash screen -->
+<!-- Frenlo Vendor splash screen -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Background: GROWBOX green -->
+    <!-- Background: Frenlo green -->
     <item android:drawable="@color/frenlo_splash_bg" />
 
     <!-- Centered eco icon -->

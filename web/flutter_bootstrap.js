@@ -1,12 +1,12 @@
 {{flutter_js}}
 {{flutter_build_config}}
 
-// Removes the HTML loading screen (#growbox-loader in index.html) once Flutter
+// Removes the HTML loading screen (#frenlo-loader in index.html) once Flutter
 // has painted its first frame. The screen is part of index.html, so it adds no
 // network requests, and it is hidden exactly once from whichever signal comes
 // first: the engine's first-frame event, or runApp() completing.
 (function () {
-  var splash = document.getElementById('growbox-loader');
+  var splash = document.getElementById('frenlo-loader');
   var hidden = false;
 
   function hideSplash() {

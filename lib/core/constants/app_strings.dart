@@ -1,7 +1,7 @@
 class AppStrings {
   AppStrings._();
 
-  static const String appName = 'GROWBOX Vendor';
+  static const String appName = 'Frenlo Vendor';
   static const String appTagline = 'Agricultural Marketplace';
   static const String copyright = '© 2026 UIAN. All rights reserved.';
 
