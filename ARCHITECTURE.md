@@ -2,7 +2,7 @@
 
 ## Overview
 
-GROWBOX Vendor is a Flutter application organized **feature-first**, with thin cross-cutting layers for app wiring, data and shared UI. State is managed with `provider` + `ChangeNotifier`, navigation with `go_router`, and all data is currently **mocked in-memory** — providers are the seam where a real backend will later plug in.
+Frenlo Vendor is a Flutter application organized **feature-first**, with thin cross-cutting layers for app wiring, data and shared UI. State is managed with `provider` + `ChangeNotifier`, navigation with `go_router`, and all data is currently **mocked in-memory** — providers are the seam where a real backend will later plug in.
 
 ```
 lib/
@@ -22,7 +22,7 @@ lib/
 │   └── splash/
 └── shared/               # Reusable, feature-agnostic UI
     ├── layouts/          # MainLayout (sidebar, header, bottom dock)
-    ├── widgets/          # Growbox* buttons, cards, states, dialogs
+    ├── widgets/          # Frenlo* buttons, cards, states, dialogs
     └── utils/            # snackbar helper, store photo compression
 ```
 
@@ -34,7 +34,7 @@ Code points **downward**: `features → shared → core`, and `features → app/
 
 `provider` + `ChangeNotifier` — no Riverpod, Bloc or other state library. Screens read with `context.watch<T>()` / `select` and write through methods obtained with `context.read<T>()`.
 
-- Every app-wide notifier is created in `growboxProviders()` (`lib/main.dart`) and installed once with `MultiProvider`. The list is exported so the widget tests build the exact same dependency graph as production; **register any new app-wide notifier there**.
+- Every app-wide notifier is created in `frenloProviders()` (`lib/main.dart`) and installed once with `MultiProvider`. The list is exported so the widget tests build the exact same dependency graph as production; **register any new app-wide notifier there**.
 - Most notifiers live in `app/providers/`; `ThemeProvider` is the exception, in `app/theme_provider.dart`.
 
 ### The seven providers
@@ -68,7 +68,7 @@ Anything the app should not remember, and that no other screen reads, stays in a
 - **Products** — grid/list toggle, filter chip, tapped-card index, and the add/edit sheet's field controllers.
 - **Orders** — the bulk-selection set (`_selectedPending`) and the reject dialog / bulk bar visibility.
 - **Auth and onboarding** — loading flags, password visibility, terms checkbox, selected days, picked times, chosen file names.
-- **Shared widgets** — hover/press states in `GrowboxButton` and the table action widget.
+- **Shared widgets** — hover/press states in `FrenloButton` and the table action widget.
 
 ### What actually persists
 
@@ -104,7 +104,7 @@ Back-press behavior is handled centrally:
 
 ## Theming
 
-- `app/theme.dart` exposes `GrowboxTheme.lightTheme` / `darkTheme`, both Material 3 `ColorScheme.fromSeed` builds seeded from `AppColors.primary` (dark variant seeds from `AppColors.darkPrimary`).
+- `app/theme.dart` exposes `FrenloTheme.lightTheme` / `darkTheme`, both Material 3 `ColorScheme.fromSeed` builds seeded from `AppColors.primary` (dark variant seeds from `AppColors.darkPrimary`).
 - `ThemeProvider` cycles System → Light → Dark and persists the mode to `SharedPreferences` under `theme_mode`.
 - All design tokens live in `core/constants` (`AppColors`, `AppDimensions`, `AppStrings`). Screens reference tokens, never hard-coded values.
 
@@ -128,7 +128,7 @@ Back-press behavior is handled centrally:
 ## Shared UI
 
 - `MainLayout` (`shared/layouts/`) implements the responsive chrome: collapsible glassmorphism sidebar (desktop), glass header with theme toggle and notification bell, mobile drawer, and a floating bottom dock with a sliding pill indicator. It owns back-navigation within the shell.
-- `shared/widgets/` holds the reusable `Growbox*` components (buttons, cards, text fields, empty/error/loading states, dialogs, success modal, badges).
+- `shared/widgets/` holds the reusable `Frenlo*` components (buttons, cards, text fields, empty/error/loading states, dialogs, success modal, badges).
 - `shared/utils/snackbar_helper.dart` centralizes snackbar feedback; `shared/utils/store_photo_compression.dart` is the single path for resizing and encoding the store photos.
 
 ## Store photos
@@ -144,7 +144,7 @@ Both store photos go through `shared/utils/store_photo_compression.dart`, so pic
 
 ## Testing
 
-- `test/widget_test.dart` boots the full app with the production `growboxProviders()` wiring (mocked `SharedPreferences`) and pins the splash contract: still showing at 900 ms, login on screen at the 1 s minimum, waiting for startup work that outlasts the minimum, and giving up at `kSplashStartupTimeout` when that work never finishes.
+- `test/widget_test.dart` boots the full app with the production `frenloProviders()` wiring (mocked `SharedPreferences`) and pins the splash contract: still showing at 900 ms, login on screen at the 1 s minimum, waiting for startup work that outlasts the minimum, and giving up at `kSplashStartupTimeout` when that work never finishes.
 - `test/overflow_matrix_test.dart` renders every shell page and both detail pages at 1.0/1.5/2.0× text, 320/360/390/1440 px and both themes, then the Edit Store sheet, the single and bulk reject dialogs and the bulk bar, asserting `takeException()` stays null on every combination.
 - `test/store_photo_pipeline_test.dart` covers the photo budgets, the refusal message, the sheet's error, and the rollback paths for the in-memory store and the stored values.
 - `test/mock_images_assets_test.dart` guards asset integrity: every product, category and store image referenced by mock data must resolve to a bundled file.
@@ -163,6 +163,6 @@ The intended seams, in order of work:
 ## Conventions
 
 - Feature-first folders: put a screen in `features/<feature>/`, not in a flat screens folder.
-- Register any new app-wide provider in `growboxProviders()` in `main.dart`.
+- Register any new app-wide provider in `frenloProviders()` in `main.dart`.
 - Design tokens belong in `core/constants`, not inline in widgets.
 - Reuse `shared/widgets` before writing a new one-off widget.

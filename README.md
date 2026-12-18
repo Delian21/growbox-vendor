@@ -1,13 +1,13 @@
-# GROWBOX Vendor
+# Frenlo Vendor
 
-**GROWBOX Vendor** is the vendor-facing portal for the GROWBOX agricultural marketplace. It lets produce vendors manage their store, products, orders and sales from one app — on mobile, web and desktop.
+**Frenlo Vendor** is the vendor-facing portal for the Frenlo agricultural marketplace. It lets produce vendors manage their store, products, orders and sales from one app — on mobile, web and desktop.
 
 > **Status:** UI prototype / design implementation. All data is mocked in-memory (see [`ARCHITECTURE.md`](ARCHITECTURE.md)) — there is no backend integration yet.
 
 ## Start here
 
-`lib/main.dart` is the way in: `growboxProviders()` creates one `ChangeNotifier` per
-domain (auth, products, orders, sales, store, notifications, theme), `GrowboxApp` passes
+`lib/main.dart` is the way in: `frenloProviders()` creates one `ChangeNotifier` per
+domain (auth, products, orders, sales, store, notifications, theme), `FrenloApp` passes
 them to `MaterialApp.router` along with `appRouter`, and the first route is `/` — the
 splash. The splash plays its logo animation for at least one second and waits for
 `SharedPreferences` to open (giving up after 5 s either way), then hands over to `/login`.
@@ -34,8 +34,8 @@ If you only need to change one thing:
 | Store profile, open/closed, hours, saved prefs keys | `lib/app/providers/store_provider.dart` |
 | Store photo size caps and compression | `lib/shared/utils/store_photo_compression.dart` |
 | Seed data and product images | `lib/data/mock/`, `assets/images/produce/` |
-| A shared widget (`Growbox*`) | `lib/shared/widgets/` |
-| Add an app-wide provider | `growboxProviders()` in `lib/main.dart` |
+| A shared widget (`Frenlo*`) | `lib/shared/widgets/` |
+| Add an app-wide provider | `frenloProviders()` in `lib/main.dart` |
 | Tests | `test/` — `widget_test.dart` pins startup, `overflow_matrix_test.dart` pins layout |
 
 ## Features
