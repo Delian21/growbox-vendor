@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../app/providers/auth_provider.dart';
+import '../../app/providers/store_provider.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 import '../../shared/widgets/frenlo_card.dart';
@@ -40,26 +41,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
   ];
 
   // ── Controllers for form fields ──
-  final _fullNameController = TextEditingController(text: 'Oluwaseun Adebayo');
-  final _emailController = TextEditingController(text: 'adebayo@greenharvest.com');
-  final _phoneController = TextEditingController(text: '+234 801 234 5678');
-  /// Seeded from the signed-in vendor in initState — the business name is
-  /// account data, not form copy.
+  // Every field is seeded from the live account and store, never from
+  // hard-coded demo copy (the form used to open on another person's name,
+  // two greenharvest.com addresses and a stale store type). Facts the app
+  // does not hold yet stay empty and the validator asks for them.
+  late final TextEditingController _fullNameController;
+  late final TextEditingController _emailController;
+  late final TextEditingController _phoneController;
   late final TextEditingController _businessNameController;
-  final _businessEmailController = TextEditingController(text: 'contact@greenharvest.com');
-  final _businessPhoneController = TextEditingController(text: '+234 801 234 5678');
-  final _businessAddressController = TextEditingController(text: 'Ogun State, Nigeria');
-  final _storeTypeController = TextEditingController(text: 'Farm Fresh');
+  late final TextEditingController _businessEmailController;
+  late final TextEditingController _businessPhoneController;
+  late final TextEditingController _businessAddressController;
+  late final TextEditingController _storeTypeController;
 
   @override
   void initState() {
     super.initState();
+    final auth = context.read<AuthProvider>();
+    final store = context.read<StoreProvider>().store;
+    _fullNameController = TextEditingController();
+    _emailController = TextEditingController(text: auth.email ?? '');
+    _phoneController = TextEditingController(text: store.phone);
     // One source for the business name: the account. The form, the profile
     // card and the payout holder used to hardcode "Green Harvest Farms" while
     // the sidebar read AuthProvider, so the two disagreed on screen.
     _businessNameController = TextEditingController(
-      text: context.read<AuthProvider>().vendorName ?? '',
+      text: auth.vendorName ?? store.name,
     );
+    _businessEmailController = TextEditingController(text: store.email);
+    _businessPhoneController = TextEditingController(text: store.phone);
+    _businessAddressController = TextEditingController(text: store.location);
+    _storeTypeController = TextEditingController(text: store.businessCategory);
   }
 
   /// The account's business name, with the same neutral placeholder the
