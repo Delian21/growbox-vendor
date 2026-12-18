@@ -876,10 +876,18 @@ class _MainLayoutState extends State<MainLayout> with TickerProviderStateMixin {
         return;
       }
     }
+    // Store, Notifications, Settings and Help live in the drawer, not the
+    // dock. Clear the pill there, or it stays lit on whichever dock tab was
+    // last visited (it used to read "Sales" on all four screens).
+    if (_mobileNavIndex != -1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => _mobileNavIndex = -1);
+      });
+    }
   }
 
   void _animatePillTo(int index) {
-    if (_pillController == null) return;
+    if (_pillController == null || index < 0) return;
     final row = _navRowKey.currentContext?.findRenderObject() as RenderBox?;
     if (row == null) return;
     final rowWidth = row.size.width;
@@ -1374,7 +1382,7 @@ class _MainLayoutState extends State<MainLayout> with TickerProviderStateMixin {
 
     // Trigger initial pill position after layout
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _pillTarget == Offset.zero && _pillItemWidth == 0) {
+      if (mounted && _mobileNavIndex >= 0 && _pillTarget == Offset.zero && _pillItemWidth == 0) {
         _animatePillTo(_mobileNavIndex);
       }
     });
@@ -1436,7 +1444,9 @@ class _MainLayoutState extends State<MainLayout> with TickerProviderStateMixin {
                       animation: _pillController ?? AlwaysStoppedAnimation(Offset.zero),
                       builder: (context, _) {
                         final offset = _pillAnimation.value;
-                        if (_pillItemWidth == 0) return const SizedBox.shrink();
+                        if (_pillItemWidth == 0 || _mobileNavIndex < 0) {
+                          return const SizedBox.shrink();
+                        }
                         return Positioned(
                           left: offset.dx - _pillItemWidth / 2,
                           top: 0,
