@@ -276,19 +276,19 @@ class _DashboardScreenState extends State<DashboardScreen>
   // ── SUBTITLE HEADER — status line above the stats (welcome title removed) ──
   Widget _buildSubtitleHeader(BuildContext context, bool isDark) {
     // Top bar already names the page ("Dashboard"); the shared header
-    // carries the status line, with the store toggle as its trailing slot.
-    // Store status — real StoreProvider state and a working toggle,
-    // with an explicit "Store:" prefix so it can't be read as a
-    // connection or session indicator.
+    // carries the status line, with the store state pill as its trailing
+    // slot. The pill only shows state: a one-tap toggle here closed the
+    // store with no confirm, so a tap now opens the Store screen, where the
+    // Open/Closed switch lives. The words match that screen too.
     return FrenloPageHeader(
       subtitle: "Here's what's happening with your store today",
       trailing: InkWell(
         borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
-        onTap: () => context.read<StoreProvider>().toggleStoreStatus(),
+        onTap: () => context.go('/store'),
         child: Builder(builder: (context) {
           final isOpen = context.watch<StoreProvider>().isOpen;
           return FrenloBadge(
-            label: isOpen ? 'Store: Online' : 'Store: Offline',
+            label: isOpen ? 'Store: Open' : 'Store: Closed',
             backgroundColor: isOpen
                 ? AppColors.successLight
                 : AppColors.errorLight,
@@ -328,9 +328,8 @@ class _DashboardScreenState extends State<DashboardScreen>
     final secondary = [
       _StatCard(title: 'Orders', value: '${ordersProvider.totalCount}'),
       _StatCard(title: 'Products', value: '$productsCount'),
-      // Rating has no per-order data source, and the old "+0.2 this month"
-      // had nothing behind it, so the score carries no trend pill.
-      _StatCard(title: 'Rating', value: '4.8'),
+      // No Rating card: there is no rating source in the app, and a hard-coded
+      // "4.8" read as real vendor feedback.
     ];
 
     return LayoutBuilder(
@@ -352,14 +351,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                           FrenloCard(padding: EdgeInsets.all(14), child: StatCardSkeleton()),
                           SizedBox(height: AppDimensions.lg),
                           FrenloCard(padding: EdgeInsets.all(14), child: StatCardSkeleton()),
-                          SizedBox(height: AppDimensions.lg),
-                          FrenloCard(padding: EdgeInsets.all(14), child: StatCardSkeleton()),
                         ],
                       )
                     else
                       Row(
                         children: [
-                          for (var i = 0; i < 3; i++) ...[
+                          for (var i = 0; i < 2; i++) ...[
                             if (i > 0) const SizedBox(width: AppDimensions.lg),
                             const Expanded(child: FrenloCard(padding: EdgeInsets.all(14), child: StatCardSkeleton())),
                           ],
@@ -530,9 +527,6 @@ class _DashboardScreenState extends State<DashboardScreen>
   // Secondary metrics — label over number, delta badge on the right,
   // mirroring the reference layout.
   Widget _buildSecondaryStatCard(BuildContext context, _StatCard stat, bool isDark) {
-    // The rating has a natural ceiling (5), so it renders as an arc gauge
-    // instead of the plain value row.
-    if (stat.title == 'Rating') return _buildRatingStatCard(context, stat, isDark);
     return FrenloCard(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: Row(
@@ -573,40 +567,6 @@ class _DashboardScreenState extends State<DashboardScreen>
             const SizedBox(width: 8),
             _changeBadge(stat.change!, isDark, note: stat.changeNote, isSmall: true),
           ],
-        ],
-      ),
-    );
-  }
-
-  // ── RATING STAT — arc gauge, because a score has a real ceiling ──
-  Widget _buildRatingStatCard(BuildContext context, _StatCard stat, bool isDark) {
-    final value = double.tryParse(stat.value) ?? 0;
-    return FrenloCard(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  stat.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                if (stat.change != null) _changeBadge(stat.change!, isDark, note: stat.changeNote, isSmall: true),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          _RatingGauge(value: value, maxValue: 5, isDark: isDark),
         ],
       ),
     );
@@ -1778,116 +1738,6 @@ class _StatCard {
   final String? change;
   final String? changeNote;
   const _StatCard({required this.title, required this.value, this.change, this.changeNote});
-}
-
-/// Semicircular arc gauge: value swept left→right across its max, with the
-/// number sitting in the bowl. Only for metrics that have a real ceiling.
-class _RatingGauge extends StatelessWidget {
-  const _RatingGauge({
-    required this.value,
-    required this.maxValue,
-    required this.isDark,
-  });
-
-  final double value;
-  final double maxValue;
-  final bool isDark;
-
-  @override
-  Widget build(BuildContext context) {
-    final progress = maxValue <= 0 ? 0.0 : (value / maxValue).clamp(0.0, 1.0);
-    // The gauge has a fixed design size, but its label scales with the user's
-    // text size: at 2.0x "4.8/5" outgrew the 72×36 bowl and overlapped the
-    // arc. Scale the box (and the arc stroke) with the text so the label
-    // always sits inside it.
-    final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
-    return SizedBox(
-      width: 72 * textScale,
-      height: 36 * textScale,
-      child: Stack(
-        alignment: Alignment.bottomCenter,
-        // The arc's stroke is centred on the box edge, so its round caps bleed
-        // a few px past it; without this the top of the arc gets chopped off.
-        clipBehavior: Clip.none,
-        children: [
-          Positioned.fill(
-            child: CustomPaint(
-              painter: _ArcGaugePainter(
-                progress: progress,
-                strokeWidth: 7 * textScale,
-                trackColor: isDark ? AppColors.darkBorder : AppColors.borderLight,
-                valueColor: AppColors.primary,
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 2),
-            child: Text.rich(
-              TextSpan(
-                text: value % 1 == 0
-                    ? value.toStringAsFixed(0)
-                    : value.toStringAsFixed(1),
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
-                  height: 1.1,
-                ),
-                children: [
-                  TextSpan(
-                    text: '/${maxValue.round()}',
-                    style: TextStyle(
-                      fontSize: 9,
-                      fontWeight: FontWeight.w600,
-                      color: isDark
-                          ? AppColors.darkTextTertiary
-                          : AppColors.textTertiary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ArcGaugePainter extends CustomPainter {
-  const _ArcGaugePainter({
-    required this.progress,
-    required this.trackColor,
-    required this.valueColor,
-    this.strokeWidth = 7,
-  });
-
-  final double progress;
-  final Color trackColor;
-  final Color valueColor;
-  final double strokeWidth;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final stroke = strokeWidth;
-    final rect = Rect.fromCircle(
-      center: Offset(size.width / 2, size.height - stroke / 2),
-      radius: size.width / 2 - stroke / 2,
-    );
-    final base = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke
-      ..strokeCap = StrokeCap.round;
-    // Upper semicircle: start angle π (left), sweeping clockwise over the top.
-    canvas.drawArc(rect, math.pi, math.pi, false, base..color = trackColor);
-    canvas.drawArc(rect, math.pi, math.pi * progress, false, base..color = valueColor);
-  }
-
-  @override
-  bool shouldRepaint(_ArcGaugePainter old) =>
-      old.progress != progress ||
-      old.trackColor != trackColor ||
-      old.valueColor != valueColor;
 }
 
 class _QuickAction {

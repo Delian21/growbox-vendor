@@ -119,10 +119,11 @@ void main() {
     expect(find.textContaining('(100%)'), findsNothing,
         reason: 'tapping the same legend row again should return to idle');
 
-    // Rating arc gauge — value is a Text.rich ("4.8/5") in the bowl.
-    expect(find.text('Rating'), findsOneWidget);
-    expect(find.textContaining('4.8', findRichText: true), findsOneWidget,
-        reason: 'gauge should show 4.8 of 5');
+    // No Rating card: there is no rating source, so the old hard-coded
+    // "4.8" gauge must not come back.
+    expect(find.text('Rating'), findsNothing);
+    expect(find.textContaining('4.8', findRichText: true), findsNothing,
+        reason: 'unsourced rating must stay off the dashboard');
 
     // ── Sales Overview declutter, narrow screen — DERIVED axis ──
     // Seed reality: revenue = ₦18,000 (one completed order, today) →
@@ -146,7 +147,7 @@ void main() {
     tester.view.physicalSize = const Size(360, 844);
     await tester.pump();
     await tester.pumpAndSettle();
-    expect(find.text('Rating'), findsOneWidget);
+    expect(find.text('Rating'), findsNothing);
 
     // Desktop: the two-column bento row keeps the full 5-tick treatment.
     tester.view.physicalSize = const Size(1280, 900);
@@ -312,7 +313,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('dashboard: store pill toggles and inline Accept writes through the provider',
+  testWidgets('dashboard: store pill opens the Store screen and inline Accept writes through the provider',
       (tester) async {
     await tester.runAsync(loadRoboto);
 
@@ -331,16 +332,19 @@ void main() {
     appRouter.go('/dashboard');
     await tester.pumpAndSettle();
 
-    // ── Store pill: explicit label, wired to StoreProvider, flips both ways ──
-    expect(find.text('Store: Online'), findsOneWidget);
-    await tester.tap(find.text('Store: Online'));
+    // ── Store pill: shows state only, and a tap opens the Store screen;
+    // it must never flip the store on one tap. ──
+    expect(find.text('Store: Open'), findsOneWidget);
+    await tester.tap(find.text('Store: Open'));
     await tester.pumpAndSettle();
-    expect(find.text('Store: Offline'), findsOneWidget,
-        reason: 'tapping the pill must close the store');
-    await tester.tap(find.text('Store: Offline'));
+    expect(find.text('Store is Open'), findsOneWidget,
+        reason: 'tapping the pill opens the Store screen');
+    expect(find.text('Store is Closed'), findsNothing,
+        reason: 'the pill tap must not close the store');
+    appRouter.go('/dashboard');
     await tester.pumpAndSettle();
-    expect(find.text('Store: Online'), findsOneWidget,
-        reason: 'tapping again must reopen it');
+    expect(find.text('Store: Open'), findsOneWidget,
+        reason: 'store stays open after visiting the Store screen');
 
     // ── Inline Accept: pending rows (#ORD-001, #ORD-007) expose it ──
     expect(find.text('Accept'), findsNWidgets(2),

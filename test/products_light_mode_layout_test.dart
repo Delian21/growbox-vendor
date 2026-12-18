@@ -54,9 +54,9 @@ void main() {
         reason: 'verification must run against the light theme');
 
     // ── 1. The store pill lives ONLY on the dashboard now ──
-    expect(find.text('Store: Online'), findsNothing,
+    expect(find.text('Store: Open'), findsNothing,
         reason: 'the duplicate header pill was removed');
-    expect(find.text('Store: Offline'), findsNothing);
+    expect(find.text('Store: Closed'), findsNothing);
 
     final headerTitles = find
         .text('Products')
@@ -112,7 +112,7 @@ void main() {
       tester.view.physicalSize = Size(width, 844);
       await tester.pump();
       await tester.pumpAndSettle();
-      expect(find.text('Store: Online'), findsNothing,
+      expect(find.text('Store: Open'), findsNothing,
         reason: 'pill stays gone after a resize to ${width.toInt()}px');
     }
 
