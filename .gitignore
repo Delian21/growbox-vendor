@@ -50,3 +50,11 @@ VOWS.md
 
 # Design-review captures written by test/screenshot_capture.dart
 /screenshots/
+
+# Impeccable design skill and its local files (installed with
+# `npx impeccable install` and run locally), not part of the app.
+.agents/
+.claude/
+.codex/
+.devin/
+.impeccable/
