@@ -30,8 +30,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1)); // splash
     await tester.pumpAndSettle();
@@ -95,8 +95,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
@@ -138,8 +138,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
@@ -241,7 +241,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     final auth = _RenamingAuth();
-    final baseProviders = growboxProviders()
+    final baseProviders = frenloProviders()
         .where((p) => p is! ChangeNotifierProvider<AuthProvider>)
         .toList();
 
@@ -250,7 +250,7 @@ void main() {
         ChangeNotifierProvider<AuthProvider>.value(value: auth),
         ...baseProviders,
       ],
-      child: const GrowboxApp(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();

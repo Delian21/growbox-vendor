@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'dart:ui';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../shared/widgets/growbox_button.dart';
-import '../../shared/widgets/growbox_text_field.dart';
+import '../../shared/widgets/frenlo_button.dart';
+import '../../shared/widgets/frenlo_text_field.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -113,7 +113,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           const SizedBox(height: 28),
 
                           // ── Email/Phone ──
-                          GrowboxTextField(
+                          FrenloTextField(
                             label: 'Email or Phone Number',
                             hint: 'vendor@example.com',
                             controller: _emailController,
@@ -131,7 +131,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           const SizedBox(height: 24),
 
                           // ── Send Reset Link Button ──
-                          GrowboxButton(
+                          FrenloButton(
                             label: 'Send Reset Link',
                             onPressed: _isLoading ? null : _handleSendReset,
                             isExpanded: true,

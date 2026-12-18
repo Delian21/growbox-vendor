@@ -7,14 +7,14 @@ import '../../core/constants/app_dimensions.dart';
 ///
 /// Mirrors the ConfirmDialog structure but uses the success jade palette
 /// instead of the error coral palette.
-class GrowboxSuccessModal extends StatelessWidget {
+class FrenloSuccessModal extends StatelessWidget {
   final String title;
   final String message;
   final String buttonLabel;
   final VoidCallback onDismiss;
   final IconData icon;
 
-  const GrowboxSuccessModal({
+  const FrenloSuccessModal({
     super.key,
     required this.title,
     required this.message,
@@ -33,7 +33,7 @@ class GrowboxSuccessModal extends StatelessWidget {
   }) async {
     await showDialog<bool>(
       context: context,
-      builder: (_) => GrowboxSuccessModal(
+      builder: (_) => FrenloSuccessModal(
         title: title,
         message: message,
         buttonLabel: buttonLabel,

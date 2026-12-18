@@ -9,7 +9,7 @@ import 'package:frenlo_vendor/app/router.dart';
 import 'package:frenlo_vendor/core/constants/app_dimensions.dart';
 import 'package:frenlo_vendor/data/models/order.dart';
 import 'package:frenlo_vendor/features/orders/orders_screen.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_button.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_button.dart';
 
 import 'load_roboto.dart';
 
@@ -53,8 +53,8 @@ Future<void> _pumpOrders(
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
   await tester.pumpWidget(MultiProvider(
-    providers: growboxProviders(),
-    child: const GrowboxApp(),
+    providers: frenloProviders(),
+    child: const FrenloApp(),
   ));
   await tester.pump(const Duration(seconds: 1)); // splash
   await _settle(tester);
@@ -113,8 +113,8 @@ void main() {
               width: width, textScale: scale, themeModeIndex: themeIndex);
           await _selectTwoPending(tester, compact: true);
 
-          final accept = find.widgetWithText(GrowboxButton, 'Accept selected (2)');
-          final reject = find.widgetWithText(GrowboxButton, 'Reject selected (2)');
+          final accept = find.widgetWithText(FrenloButton, 'Accept selected (2)');
+          final reject = find.widgetWithText(FrenloButton, 'Reject selected (2)');
           expect(accept, findsOneWidget);
           expect(reject, findsOneWidget);
           expect(tester.takeException(), isNull,
@@ -161,7 +161,7 @@ void main() {
         .toList();
     expect(selectedIds, hasLength(2));
 
-    await tester.tap(find.widgetWithText(GrowboxButton, 'Reject selected (2)'));
+    await tester.tap(find.widgetWithText(FrenloButton, 'Reject selected (2)'));
     await tester.pumpAndSettle();
 
     // Same confirmation as the single-row Reject, with the count in the title.
@@ -198,7 +198,7 @@ void main() {
 
     final provider = _provider(tester);
 
-    await tester.tap(find.widgetWithText(GrowboxButton, 'Reject selected (2)'));
+    await tester.tap(find.widgetWithText(FrenloButton, 'Reject selected (2)'));
     await tester.pumpAndSettle();
     expect(find.text('Reject 2 orders?'), findsOneWidget);
 

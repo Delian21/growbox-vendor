@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import '../core/constants/app_colors.dart';
 import '../core/constants/app_dimensions.dart';
 
-class GrowboxTheme {
-  GrowboxTheme._();
+class FrenloTheme {
+  FrenloTheme._();
 
   static ThemeData get lightTheme {
     return ThemeData(

@@ -9,7 +9,7 @@ import 'package:frenlo_vendor/app/router.dart';
 import 'package:frenlo_vendor/data/models/order.dart';
 import 'package:frenlo_vendor/core/constants/app_colors.dart';
 import 'package:frenlo_vendor/core/constants/app_dimensions.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_table_action.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_table_action.dart';
 
 import 'load_roboto.dart';
 
@@ -19,7 +19,7 @@ import 'load_roboto.dart';
 /// 1. A separate, right-aligned Actions column exists; the Status cell
 ///    contains ONLY the status pill (the Accept button used to sit inside
 ///    it, styled like a second status).
-/// 2. Accept is the shared GrowboxTableAction — solid AppColors.primary,
+/// 2. Accept is the shared FrenloTableAction — solid AppColors.primary,
 ///    10×5 padding, radiusMd — the same component the Orders table uses.
 /// 3. Only pending rows carry an action; rows without one leave the cell
 ///    empty, so every column keeps its x offset across all rows.
@@ -43,8 +43,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
 
     // Splash (1s) → login, matching the other app tests.
@@ -82,22 +82,22 @@ void main() {
     // Compare against the component's rect: the inner Text sits 10px in
     // (its own padding), so text-vs-header would measure the padding.
     final actionRect =
-        tester.getRect(find.byType(GrowboxTableAction).first);
+        tester.getRect(find.byType(FrenloTableAction).first);
     expect((actionsHeader.right - actionRect.right).abs(), lessThan(4),
         reason: 'Actions heading is right-aligned over the button');
 
     // ── Actions appear on pending rows only ──
-    final actions = tester.widgetList<GrowboxTableAction>(
-        find.byType(GrowboxTableAction));
+    final actions = tester.widgetList<FrenloTableAction>(
+        find.byType(FrenloTableAction));
     expect(actions, hasLength(2),
         reason: 'the two pending newest orders (#ORD-001, #ORD-007) '
             'expose an action — and only they do');
     expect(actions.first.label, 'Accept');
-    expect(actions.first.variant, GrowboxTableActionVariant.solid);
+    expect(actions.first.variant, FrenloTableActionVariant.solid);
 
     // ── Same component as the Orders page: solid green, 10×5, radiusMd ──
     final container = tester.widget<Container>(find.descendant(
-      of: find.byType(GrowboxTableAction).first,
+      of: find.byType(FrenloTableAction).first,
       matching: find.byType(Container),
     ));
     expect(container.padding,
@@ -108,7 +108,7 @@ void main() {
         reason: 'solid brand-green fill, not a pale status-twin');
     expect(decoration.borderRadius, BorderRadius.circular(AppDimensions.radiusMd));
     final label = tester.widget<Text>(find.descendant(
-      of: find.byType(GrowboxTableAction).first,
+      of: find.byType(FrenloTableAction).first,
       matching: find.text('Accept'),
     ));
     expect(label.style?.fontSize, 12);
@@ -145,7 +145,7 @@ void main() {
     // Intrinsic size, expressed against the button's own text so the check
     // holds for any font metrics: full 10px padding on both sides means
     // the fixed cell never squeezed the button into a mini-pill.
-    final actionSize = tester.getSize(find.byType(GrowboxTableAction).first);
+    final actionSize = tester.getSize(find.byType(FrenloTableAction).first);
     final textRect = tester.getRect(find.text('Accept').first);
     expect(actionSize.width, greaterThanOrEqualTo(textRect.width + 19),
         reason: 'the button keeps its intrinsic width — no squeeze into a pill');
@@ -173,11 +173,11 @@ void main() {
         reason: 'wide content keeps Time in dark mode too');
 
     // The action stays the full-strength solid brand green on dark surfaces.
-    final actions = tester.widgetList<GrowboxTableAction>(
-        find.byType(GrowboxTableAction));
+    final actions = tester.widgetList<FrenloTableAction>(
+        find.byType(FrenloTableAction));
     expect(actions, hasLength(2));
     final container = tester.widget<Container>(find.descendant(
-      of: find.byType(GrowboxTableAction).first,
+      of: find.byType(FrenloTableAction).first,
       matching: find.byType(Container),
     ));
     expect((container.decoration! as BoxDecoration).color, AppColors.primary);

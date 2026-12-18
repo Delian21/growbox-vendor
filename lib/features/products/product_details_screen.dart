@@ -3,9 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../shared/widgets/growbox_badge.dart';
-import '../../shared/widgets/growbox_button.dart';
-import '../../shared/widgets/growbox_card.dart';
+import '../../shared/widgets/frenlo_badge.dart';
+import '../../shared/widgets/frenlo_button.dart';
+import '../../shared/widgets/frenlo_card.dart';
 import '../../shared/utils/snackbar_helper.dart';
 import '../../app/providers/products_provider.dart';
 import 'product_catalog.dart';
@@ -148,7 +148,7 @@ class ProductDetailsScreen extends StatelessWidget {
   // ── LARGE PRODUCT PHOTO ──
   Widget _buildPhotoCard(BuildContext context, bool isDark, ProductItem product) {
     final hasGradient = product.gradientColors.length >= 2;
-    return GrowboxCard(
+    return FrenloCard(
       padding: EdgeInsets.zero,
       clipBehavior: Clip.hardEdge,
       child: AspectRatio(
@@ -200,7 +200,7 @@ class ProductDetailsScreen extends StatelessWidget {
 
   // ── PRICE / CTA CARD ──
   Widget _buildPriceCard(BuildContext context, bool isDark, ProductItem product) {
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -247,7 +247,7 @@ class ProductDetailsScreen extends StatelessWidget {
           const SizedBox(height: AppDimensions.lg),
           SizedBox(
             width: double.infinity,
-            child: GrowboxButton(
+            child: FrenloButton(
               label: 'Edit Product',
               onPressed: () => _showEditSheet(context, product),
               isExpanded: true,
@@ -327,7 +327,7 @@ class ProductDetailsScreen extends StatelessWidget {
   // ── PRODUCT INFO ROWS ──
   Widget _buildDetailsCard(BuildContext context, bool isDark, ProductItem product) {
     final lowStock = product.isLowStock && product.stock > 0;
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -386,7 +386,7 @@ class ProductDetailsScreen extends StatelessWidget {
 
   // ── DESCRIPTION ──
   Widget _buildDescriptionCard(BuildContext context, bool isDark, ProductItem product) {
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -455,7 +455,7 @@ class ProductDetailsScreen extends StatelessWidget {
 
   Widget _availabilityBadge(ProductItem product) {
     if (product.stock <= 0) {
-      return const GrowboxBadge(
+      return const FrenloBadge(
         label: 'Out of Stock',
         backgroundColor: AppColors.errorLight,
         textColor: AppColors.error,
@@ -463,14 +463,14 @@ class ProductDetailsScreen extends StatelessWidget {
       );
     }
     if (product.isLowStock) {
-      return const GrowboxBadge(
+      return const FrenloBadge(
         label: 'Low Stock',
         backgroundColor: AppColors.warningLight,
         textColor: AppColors.warning,
         isSmall: true,
       );
     }
-    return const GrowboxBadge(
+    return const FrenloBadge(
       label: 'Available',
       backgroundColor: AppColors.successLight,
       textColor: AppColors.success,
@@ -499,7 +499,7 @@ class ProductDetailsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppDimensions.md),
-          GrowboxButton(
+          FrenloButton(
             label: 'Back to Products',
             onPressed: () => context.go('/products'),
           ),

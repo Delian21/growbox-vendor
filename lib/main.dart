@@ -16,7 +16,7 @@ import 'app/providers/notifications_provider.dart';
 
 /// App-wide provider wiring, shared by [main] and the widget tests so the
 /// test harness exercises the exact same dependency graph as production.
-List<SingleChildWidget> growboxProviders() => [
+List<SingleChildWidget> frenloProviders() => [
       ChangeNotifierProvider(create: (_) => ThemeProvider()),
       ChangeNotifierProvider(create: (_) => AuthProvider()),
       ChangeNotifierProvider(create: (_) => ProductsProvider()),
@@ -41,14 +41,14 @@ void main() {
   ));
   runApp(
     MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ),
   );
 }
 
-class GrowboxApp extends StatelessWidget {
-  const GrowboxApp({super.key});
+class FrenloApp extends StatelessWidget {
+  const FrenloApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -57,8 +57,8 @@ class GrowboxApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'GROWBOX Vendor',
       debugShowCheckedModeBanner: false,
-      theme: GrowboxTheme.lightTheme,
-      darkTheme: GrowboxTheme.darkTheme,
+      theme: FrenloTheme.lightTheme,
+      darkTheme: FrenloTheme.darkTheme,
       themeMode: themeProvider.themeMode,
       builder: (context, child) {
         return RootPopScope(child: child ?? const SizedBox.shrink());

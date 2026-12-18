@@ -10,7 +10,7 @@ import 'package:frenlo_vendor/app/providers/orders_provider.dart';
 import 'package:frenlo_vendor/app/router.dart';
 import 'package:frenlo_vendor/data/models/order.dart';
 import 'package:frenlo_vendor/features/orders/order_details_screen.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_button.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_button.dart';
 
 import 'load_roboto.dart';
 
@@ -36,8 +36,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
@@ -104,7 +104,7 @@ void main() {
 
     expect(find.text('2 pending orders selected'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(GrowboxButton, 'Accept selected (2)'));
+    await tester.tap(find.widgetWithText(FrenloButton, 'Accept selected (2)'));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
 
@@ -137,7 +137,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('2 pending orders selected'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(GrowboxButton, 'Reject selected (2)'));
+    await tester.tap(find.widgetWithText(FrenloButton, 'Reject selected (2)'));
     await tester.pumpAndSettle();
 
     // Bulk reject confirms first, exactly like the single-row Reject.

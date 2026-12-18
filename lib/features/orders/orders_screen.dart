@@ -4,14 +4,14 @@ import 'package:provider/provider.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 import '../../app/providers/orders_provider.dart';
-import '../../shared/widgets/growbox_filter_chip.dart';
-import '../../shared/widgets/growbox_button.dart';
-import '../../shared/widgets/growbox_card.dart';
-import '../../shared/widgets/growbox_empty_state.dart';
-import '../../shared/widgets/growbox_page_header.dart';
-import '../../shared/widgets/growbox_status_pill.dart';
-import '../../shared/widgets/growbox_table.dart';
-import '../../shared/widgets/growbox_table_action.dart';
+import '../../shared/widgets/frenlo_filter_chip.dart';
+import '../../shared/widgets/frenlo_button.dart';
+import '../../shared/widgets/frenlo_card.dart';
+import '../../shared/widgets/frenlo_empty_state.dart';
+import '../../shared/widgets/frenlo_page_header.dart';
+import '../../shared/widgets/frenlo_status_pill.dart';
+import '../../shared/widgets/frenlo_table.dart';
+import '../../shared/widgets/frenlo_table_action.dart';
 import '../../data/models/order.dart';
 import '../../shared/widgets/shimmer_loader.dart';
 import '../../shared/utils/snackbar_helper.dart';
@@ -47,7 +47,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          GrowboxPageHeader(subtitle: '${ordersProvider.totalCount} total orders'),
+          FrenloPageHeader(subtitle: '${ordersProvider.totalCount} total orders'),
           const SizedBox(height: AppDimensions.lg),
           _buildTabs(context, isDark, ordersProvider),
           const SizedBox(height: AppDimensions.lg),
@@ -58,7 +58,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
             const SizedBox(height: AppDimensions.lg),
           ],
           if (ordersProvider.isLoading)
-            GrowboxCard(
+            FrenloCard(
               padding: EdgeInsets.zero,
               child: Column(
                 children: List.generate(3, (_) => const OrderCardSkeleton()),
@@ -117,7 +117,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
           final tab = tabs[index];
           final isSelected = provider.filterStatus == tab.status;
 
-          return GrowboxFilterChip(
+          return FrenloFilterChip(
             label: tab.label,
             count: provider.countFor(tab.status),
             selected: isSelected,
@@ -144,7 +144,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
     final allSelected =
         pending.isNotEmpty && _selectedPending.length == pending.length;
 
-    return GrowboxCard(
+    return FrenloCard(
       padding: EdgeInsets.zero,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -152,7 +152,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
           // Header row mirrors the dashboard's Recent Orders table style.
           if (!isMobile) ...[
             _buildTableHeader(context, isDark, orders),
-            GrowboxTable.headerDivider(isDark),
+            FrenloTable.headerDivider(isDark),
           ],
           // Phones have no table header, so the select-all lives here.
           if (isMobile && pending.isNotEmpty)
@@ -206,15 +206,15 @@ class _OrdersScreenState extends State<OrdersScreen> {
     final pending = _pendingInView(orders);
     final allSelected =
         pending.isNotEmpty && _selectedPending.length == pending.length;
-    return GrowboxTable.headerRow(
+    return FrenloTable.headerRow(
       children: [
         // Same flex/fixed widths as _buildOrderRow's desktop branch.
-        Expanded(flex: 2, child: GrowboxTable.headerCell('Order', isDark)),
-        Expanded(flex: 3, child: GrowboxTable.headerCell('Items', isDark)),
-        Expanded(flex: 2, child: GrowboxTable.headerCell('Amount', isDark)),
-        SizedBox(width: _statusColWidth, child: GrowboxTable.headerCell('Status', isDark)),
+        Expanded(flex: 2, child: FrenloTable.headerCell('Order', isDark)),
+        Expanded(flex: 3, child: FrenloTable.headerCell('Items', isDark)),
+        Expanded(flex: 2, child: FrenloTable.headerCell('Amount', isDark)),
+        SizedBox(width: _statusColWidth, child: FrenloTable.headerCell('Status', isDark)),
         const SizedBox(width: AppDimensions.md),
-        SizedBox(width: _timeColWidth, child: GrowboxTable.headerCell('Time', isDark)),
+        SizedBox(width: _timeColWidth, child: FrenloTable.headerCell('Time', isDark)),
         SizedBox(
           width: _actionsColWidth,
           child: Row(
@@ -245,7 +245,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                             'Select all',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: GrowboxTable.headerStyle(isDark),
+                            style: FrenloTable.headerStyle(isDark),
                           ),
                         ),
                       ],
@@ -254,7 +254,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 ),
                 const SizedBox(width: AppDimensions.sm),
               ],
-              GrowboxTable.headerCell('Actions', isDark),
+              FrenloTable.headerCell('Actions', isDark),
             ],
           ),
         ),
@@ -287,7 +287,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
     // Mobile: Card layout
     if (isMobile) {
-      return GrowboxTable.row(
+      return FrenloTable.row(
         isDark: isDark,
         mobile: true,
         onTap: () => // Percent-encode: ids start with '#', which GoRouter would
@@ -303,17 +303,17 @@ class _OrdersScreenState extends State<OrdersScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(order.id, style: GrowboxTable.strongStyle(isDark)),
+                        Text(order.id, style: FrenloTable.strongStyle(isDark)),
                         const SizedBox(height: 2),
-                        Text(order.customerName, style: GrowboxTable.metaStyle(isDark)),
+                        Text(order.customerName, style: FrenloTable.metaStyle(isDark)),
                       ],
                     ),
                   ),
-                  GrowboxStatusPill(status: order.status.name),
+                  FrenloStatusPill(status: order.status.name),
                 ],
               ),
               const SizedBox(height: AppDimensions.sm),
-              Text(itemsText, style: GrowboxTable.secondaryStyle(isDark), maxLines: 2, overflow: TextOverflow.ellipsis),
+              Text(itemsText, style: FrenloTable.secondaryStyle(isDark), maxLines: 2, overflow: TextOverflow.ellipsis),
               const SizedBox(height: AppDimensions.sm),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -322,7 +322,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                     child: Text(formatCurrency(order.totalAmount),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GrowboxTable.strongStyle(isDark)),
+                        style: FrenloTable.strongStyle(isDark)),
                   ),
                   const SizedBox(width: AppDimensions.sm),
                   // Time — secondary text (same as the dashboard table) for contrast.
@@ -331,7 +331,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                         maxLines: 1,
                         textAlign: TextAlign.end,
                         overflow: TextOverflow.ellipsis,
-                        style: GrowboxTable.metaStyle(isDark)),
+                        style: FrenloTable.metaStyle(isDark)),
                   ),
                 ],
               ),
@@ -359,7 +359,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                       ),
                       const SizedBox(width: AppDimensions.sm),
                       Expanded(
-                        child: GrowboxButton(
+                        child: FrenloButton(
                           label: 'Accept',
                           // The pressed button spins; both are disabled until
                           // the change settles, so it cannot be double-tapped.
@@ -374,14 +374,14 @@ class _OrdersScreenState extends State<OrdersScreen> {
                     const SizedBox(width: AppDimensions.sm),
                     // Ghost destructive: outlined red instead of solid fill.
                     Expanded(
-                      child: GrowboxButton(
+                      child: FrenloButton(
                         label: 'Reject',
                         isLoading: isRowPending &&
                             changeTarget == OrderStatus.cancelled,
                         onPressed: isRowPending
                             ? null
                             : () => _rejectOrder(context, order),
-                        variant: GrowboxButtonVariant.dangerOutline,
+                        variant: FrenloButtonVariant.dangerOutline,
                         icon: Icons.cancel_outlined,
                       ),
                     ),
@@ -396,10 +396,10 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 const SizedBox(height: AppDimensions.sm),
                 SizedBox(
                   width: double.infinity,
-                  child: GrowboxButton(
+                  child: FrenloButton(
                     label: 'Restore',
                     icon: Icons.restore,
-                    variant: GrowboxButtonVariant.secondary,
+                    variant: FrenloButtonVariant.secondary,
                     isLoading: isRowPending && isRestoring,
                     onPressed: isRowPending
                         ? null
@@ -415,7 +415,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
     }
 
     // Desktop: Table row
-    return GrowboxTable.row(
+    return FrenloTable.row(
       isDark: isDark,
       onTap: () => // Percent-encode: ids start with '#', which GoRouter would
         // otherwise treat as a URL fragment and drop the path
@@ -437,32 +437,32 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(order.id, style: GrowboxTable.strongStyle(isDark)),
+                  Text(order.id, style: FrenloTable.strongStyle(isDark)),
                   const SizedBox(height: 2),
-                  Text(order.customerName, style: GrowboxTable.metaStyle(isDark)),
+                  Text(order.customerName, style: FrenloTable.metaStyle(isDark)),
                 ],
               ),
             ),
             // Items
             Expanded(
               flex: 3,
-              child: Text(itemsText, style: GrowboxTable.secondaryStyle(isDark), maxLines: 1, overflow: TextOverflow.ellipsis),
+              child: Text(itemsText, style: FrenloTable.secondaryStyle(isDark), maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
             // Amount
             Expanded(
               flex: 2,
-              child: Text(formatCurrency(order.totalAmount), style: GrowboxTable.strongStyle(isDark)),
+              child: Text(formatCurrency(order.totalAmount), style: FrenloTable.strongStyle(isDark)),
             ),
             // Status — fixed pill width shared with the header row.
             SizedBox(
               width: _statusColWidth,
-              child: Align(alignment: Alignment.centerLeft, child: GrowboxStatusPill(status: order.status.name)),
+              child: Align(alignment: Alignment.centerLeft, child: FrenloStatusPill(status: order.status.name)),
             ),
             const SizedBox(width: AppDimensions.md),
             // Time — secondary text (same as the dashboard table) for contrast.
             SizedBox(
               width: _timeColWidth,
-              child: Text(timeAgo(order.createdAt), style: GrowboxTable.metaStyle(isDark)),
+              child: Text(timeAgo(order.createdAt), style: FrenloTable.metaStyle(isDark)),
             ),
             // Actions — reserved on EVERY row so columns never shift; only
             // pending orders get buttons.
@@ -494,7 +494,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                         const SizedBox(width: 4),
                         // Accept stays the solid, primary action — the same
                         // shared table-action component the dashboard uses.
-                        GrowboxTableAction(
+                        FrenloTableAction(
                           label: 'Accept',
                           isLoading: isRowPending &&
                               changeTarget == OrderStatus.accepted,
@@ -503,9 +503,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
                         ),
                         const SizedBox(width: 6),
                         // Reject is a ghost/outlined action — less weight.
-                        GrowboxTableAction(
+                        FrenloTableAction(
                           label: 'Reject',
-                          variant: GrowboxTableActionVariant.outline,
+                          variant: FrenloTableActionVariant.outline,
                           isLoading: isRowPending &&
                               changeTarget == OrderStatus.cancelled,
                           isEnabled: !isRowPending,
@@ -517,9 +517,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   : showRestore
                       ? Align(
                           alignment: Alignment.centerRight,
-                          child: GrowboxTableAction(
+                          child: FrenloTableAction(
                             label: 'Restore',
-                            variant: GrowboxTableActionVariant.neutral,
+                            variant: FrenloTableActionVariant.neutral,
                             isLoading: isRowPending && isRestoring,
                             isEnabled: !isRowPending,
                             onTap: () => provider.restoreOrders([order.id]),
@@ -574,8 +574,8 @@ class _OrdersScreenState extends State<OrdersScreen> {
   }
 
   Widget _buildEmptyState(BuildContext context, bool isDark, OrdersProvider provider) {
-    return GrowboxCard(
-      child: GrowboxEmptyState(
+    return FrenloCard(
+      child: FrenloEmptyState(
         icon: Icons.receipt_long_outlined,
         title: provider.filterStatus == null ? 'No orders yet' : 'No ${provider.filterStatus!.name} orders',
         subtitle: 'Orders from customers will appear here.',
@@ -635,21 +635,21 @@ class _OrdersScreenState extends State<OrdersScreen> {
       {bool stackActions = false}) {
     final count = _selectedPending.length;
     final actions = [
-      GrowboxButton(
+      FrenloButton(
         label: 'Accept selected ($count)',
         icon: Icons.check_circle_outline,
         isExpanded: stackActions,
         onPressed: () => _acceptSelected(context),
       ),
-      GrowboxButton(
+      FrenloButton(
         label: 'Reject selected ($count)',
         icon: Icons.cancel_outlined,
-        variant: GrowboxButtonVariant.dangerOutline,
+        variant: FrenloButtonVariant.dangerOutline,
         isExpanded: stackActions,
         onPressed: () => _rejectSelected(context),
       ),
     ];
-    return GrowboxCard(
+    return FrenloCard(
       padding: const EdgeInsets.symmetric(
         horizontal: AppDimensions.lg,
         vertical: AppDimensions.sm,

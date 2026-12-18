@@ -13,8 +13,8 @@ import '../../core/constants/app_dimensions.dart';
 /// Typography matches the pattern the Orders page established:
 /// 24 / w700 / primary-text title, 4px gap, 14 / secondary one-line
 /// subtitle (ellipsized so it can never wrap).
-class GrowboxPageHeader extends StatelessWidget {
-  const GrowboxPageHeader({
+class FrenloPageHeader extends StatelessWidget {
+  const FrenloPageHeader({
     super.key,
     this.title,
     required this.subtitle,

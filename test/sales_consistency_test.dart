@@ -12,7 +12,7 @@ import 'package:frenlo_vendor/core/constants/app_colors.dart';
 import 'package:frenlo_vendor/data/models/order.dart';
 import 'package:frenlo_vendor/features/orders/order_details_screen.dart';
 import 'package:frenlo_vendor/features/sales/sales_screen.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_table_action.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_table_action.dart';
 
 import 'load_roboto.dart';
 
@@ -45,8 +45,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
 
     // Splash (1s) → login, matching the other app tests.
@@ -297,8 +297,8 @@ void main() {
 
     // The trailing column exists with its heading, like Dashboard/Orders.
     expect(find.text('Actions'), findsOneWidget);
-    final views = tester.widgetList<GrowboxTableAction>(
-      find.byType(GrowboxTableAction),
+    final views = tester.widgetList<FrenloTableAction>(
+      find.byType(FrenloTableAction),
     );
     expect(views, hasLength(sales.transactions.length),
         reason: 'every transaction row reserves the Actions cell');
@@ -307,7 +307,7 @@ void main() {
     // component rect, so the button's own 10px padding can't skew it.
     final headerRight = tester.getRect(find.text('Actions')).right;
     final buttonRight =
-        tester.getRect(find.byType(GrowboxTableAction).first).right;
+        tester.getRect(find.byType(FrenloTableAction).first).right;
     expect((headerRight - buttonRight).abs(), lessThan(4),
         reason: 'Actions heading is right-aligned over the button');
 
@@ -315,7 +315,7 @@ void main() {
     // never Reject-red.
     expect(views.first.label, 'View');
     expect(
-      views.every((v) => v.variant == GrowboxTableActionVariant.neutral),
+      views.every((v) => v.variant == FrenloTableActionVariant.neutral),
       isTrue,
       reason: 'a View action must not borrow Accept/Reject styling',
     );
@@ -341,7 +341,7 @@ void main() {
 
     expect(find.text('Actions'), findsOneWidget,
         reason: 'the Actions heading holds at every table width');
-    expect(find.byType(GrowboxTableAction), findsWidgets);
+    expect(find.byType(FrenloTableAction), findsWidgets);
     expect(tester.takeException(), isNull,
         reason: 'the extra fixed column must not overflow the row');
   });

@@ -104,8 +104,8 @@ Future<void> _boot(
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
   await tester.pumpWidget(MultiProvider(
-    providers: growboxProviders(),
-    child: const GrowboxApp(),
+    providers: frenloProviders(),
+    child: const FrenloApp(),
   ));
   // Splash holds for 1s, then the router lands on /login.
   await tester.pump(const Duration(seconds: 1));

@@ -8,8 +8,8 @@ import 'package:frenlo_vendor/app/providers/orders_provider.dart';
 import 'package:frenlo_vendor/app/router.dart';
 import 'package:frenlo_vendor/data/models/order.dart';
 import 'package:frenlo_vendor/features/orders/orders_screen.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_button.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_table_action.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_button.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_table_action.dart';
 import 'package:frenlo_vendor/shared/widgets/shimmer_loader.dart';
 
 import 'load_roboto.dart';
@@ -139,8 +139,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
@@ -175,7 +175,7 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsWidgets);
 
     final actions =
-        tester.widgetList<GrowboxTableAction>(find.byType(GrowboxTableAction));
+        tester.widgetList<FrenloTableAction>(find.byType(FrenloTableAction));
     expect(actions.where((a) => a.isLoading), hasLength(1));
     // The other pending row (#ORD-007) still has both of its actions live
     // (the seeded cancelled row's Restore is enabled too).
@@ -202,7 +202,7 @@ void main() {
         provider.debugChangeDelay = const Duration(milliseconds: 20);
         provider.debugFailNext = true;
 
-        await tester.tap(find.widgetWithText(GrowboxButton, 'Accept').first);
+        await tester.tap(find.widgetWithText(FrenloButton, 'Accept').first);
         await tester.pumpAndSettle();
         await tester.tap(find.widgetWithText(TextButton, 'Accept'));
         await tester.pump();
@@ -215,7 +215,7 @@ void main() {
         expect(find.textContaining("Couldn't update this order"), findsOneWidget);
         expect(find.text('Retry'), findsOneWidget);
         // The row is not blanked: its actions are back and usable.
-        expect(find.widgetWithText(GrowboxButton, 'Accept'), findsWidgets);
+        expect(find.widgetWithText(FrenloButton, 'Accept'), findsWidgets);
 
         await tester.tap(find.text('Retry'));
         await tester.pump();

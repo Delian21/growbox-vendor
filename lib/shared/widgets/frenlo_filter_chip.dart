@@ -13,7 +13,7 @@ import '../../core/constants/app_dimensions.dart';
 ///  * [avatar]   → optional leading dot (Products category colours);
 ///  * [borderColor] → replaces the default unselected border where a page
 ///                   needs one (the add-product sheet's validation error).
-class GrowboxFilterChip extends StatelessWidget {
+class FrenloFilterChip extends StatelessWidget {
   final String label;
   final bool selected;
   final ValueChanged<bool> onSelected;
@@ -21,7 +21,7 @@ class GrowboxFilterChip extends StatelessWidget {
   final Widget? avatar;
   final Color? borderColor;
 
-  const GrowboxFilterChip({
+  const FrenloFilterChip({
     super.key,
     required this.label,
     required this.selected,

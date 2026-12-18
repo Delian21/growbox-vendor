@@ -19,14 +19,14 @@ const Duration kSplashStartupTimeout = Duration(seconds: 5);
 /// the preference store that the theme mode and the store profile are read
 /// from. Everything else (products, orders, sales, notifications) is in-memory
 /// mock data and auth is not persisted, so nothing else holds the app up.
-Future<void> growboxStartupWork() async {
+Future<void> frenloStartupWork() async {
   await SharedPreferences.getInstance();
 }
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({
     super.key,
-    this.startup = growboxStartupWork,
+    this.startup = frenloStartupWork,
     this.minimumDuration = kSplashMinimumDuration,
   });
 

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../shared/widgets/growbox_button.dart';
+import '../../shared/widgets/frenlo_button.dart';
 
 class OnboardingSuccessScreen extends StatelessWidget {
   const OnboardingSuccessScreen({super.key});
@@ -59,7 +59,7 @@ class OnboardingSuccessScreen extends StatelessWidget {
                 const SizedBox(height: 40),
 
                 // ── Go to Dashboard Button ──
-                GrowboxButton(
+                FrenloButton(
                   label: 'Go to Dashboard',
                   onPressed: () => context.go('/dashboard'),
                   isExpanded: true,

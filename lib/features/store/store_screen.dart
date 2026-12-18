@@ -5,8 +5,8 @@ import 'package:provider/provider.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 import '../../app/providers/store_provider.dart';
-import '../../shared/widgets/growbox_card.dart';
-import '../../shared/widgets/growbox_badge.dart';
+import '../../shared/widgets/frenlo_card.dart';
+import '../../shared/widgets/frenlo_badge.dart';
 import '../../shared/utils/snackbar_helper.dart';
 import '../../shared/utils/store_photo_compression.dart';
 
@@ -259,7 +259,7 @@ class StoreScreen extends StatelessWidget {
   Widget _buildStoreBanner(BuildContext context, bool isDark) {
     final store = context.watch<StoreProvider>().store;
 
-    return GrowboxCard(
+    return FrenloCard(
       padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -357,7 +357,7 @@ class StoreScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                GrowboxBadge(
+                FrenloBadge(
                   label: store.isOpen ? 'Open' : 'Closed',
                   backgroundColor: store.isOpen ? AppColors.successLight : AppColors.errorLight,
                   textColor: store.isOpen ? AppColors.success : AppColors.error,
@@ -374,7 +374,7 @@ class StoreScreen extends StatelessWidget {
   Widget _buildStoreInfo(BuildContext context, bool isDark) {
     final store = context.watch<StoreProvider>().store;
 
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -470,7 +470,7 @@ class StoreScreen extends StatelessWidget {
   Widget _buildContactDetails(BuildContext context, bool isDark) {
     final store = context.watch<StoreProvider>().store;
 
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -498,7 +498,7 @@ class StoreScreen extends StatelessWidget {
     final storeProvider = context.watch<StoreProvider>();
     final store = storeProvider.store;
 
-    return GrowboxCard(
+    return FrenloCard(
       child: Row(
         children: [
           Container(

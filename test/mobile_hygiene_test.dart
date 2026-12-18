@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:frenlo_vendor/app/router.dart';
 import 'package:frenlo_vendor/core/constants/app_dimensions.dart';
 import 'package:frenlo_vendor/main.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_status_pill.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_status_pill.dart';
 
 import 'load_roboto.dart';
 
@@ -45,8 +45,8 @@ Future<void> _pump(WidgetTester tester, double width, int themeModeIndex) async 
   addTearDown(tester.view.reset);
 
   await tester.pumpWidget(MultiProvider(
-    providers: growboxProviders(),
-    child: const GrowboxApp(),
+    providers: frenloProviders(),
+    child: const FrenloApp(),
   ));
   await tester.pump(const Duration(seconds: 1)); // splash
   await _settle(tester);
@@ -94,7 +94,7 @@ void main() {
     expect(title, findsOneWidget);
     final titleRect = tester.getRect(title);
 
-    final pills = find.byType(GrowboxStatusPill);
+    final pills = find.byType(FrenloStatusPill);
     expect(pills, findsWidgets);
     final pillRects = [
       for (var i = 0; i < pills.evaluate().length; i++)

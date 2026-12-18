@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_dimensions.dart';
 
-/// One cell of a [GrowboxResponsiveGrid].
+/// One cell of a [FrenloResponsiveGrid].
 class ResponsiveGridItem {
   final Widget child;
 
   /// How many columns this item spans on the narrow layout
-  /// ([GrowboxResponsiveGrid.narrowColumns]).
+  /// ([FrenloResponsiveGrid.narrowColumns]).
   final int narrowSpan;
 
   /// How many columns this item spans on the wide layout
-  /// ([GrowboxResponsiveGrid.wideColumns]).
+  /// ([FrenloResponsiveGrid.wideColumns]).
   final int wideSpan;
 
   const ResponsiveGridItem(
@@ -25,7 +25,7 @@ class ResponsiveGridItem {
 /// Column count adapts to the available width (narrow vs wide breakpoint),
 /// items wrap to a new row when they would overflow it, and all cards in a
 /// row share the row's height — so call sites never do pixel-width math.
-class GrowboxResponsiveGrid extends StatelessWidget {
+class FrenloResponsiveGrid extends StatelessWidget {
   final List<ResponsiveGridItem> items;
 
   /// Gap between items and between rows.
@@ -41,7 +41,7 @@ class GrowboxResponsiveGrid extends StatelessWidget {
   /// [narrowColumns] to [wideColumns].
   final double wideBreakpoint;
 
-  const GrowboxResponsiveGrid({
+  const FrenloResponsiveGrid({
     super.key,
     required this.items,
     this.spacing = AppDimensions.lg,

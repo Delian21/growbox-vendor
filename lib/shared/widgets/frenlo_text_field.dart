@@ -11,7 +11,7 @@ const _kEmailDomains = [
   'proton.me',
 ];
 
-class GrowboxTextField extends StatefulWidget {
+class FrenloTextField extends StatefulWidget {
   final String label;
   final String? hint;
   final TextEditingController? controller;
@@ -36,7 +36,7 @@ class GrowboxTextField extends StatefulWidget {
   /// Whether the field should grab focus on first build.
   final bool autofocus;
 
-  const GrowboxTextField({
+  const FrenloTextField({
     super.key,
     required this.label,
     this.hint,
@@ -56,10 +56,10 @@ class GrowboxTextField extends StatefulWidget {
   });
 
   @override
-  State<GrowboxTextField> createState() => _GrowboxTextFieldState();
+  State<FrenloTextField> createState() => _FrenloTextFieldState();
 }
 
-class _GrowboxTextFieldState extends State<GrowboxTextField> {
+class _FrenloTextFieldState extends State<FrenloTextField> {
   TextEditingController? _internalController;
   FocusNode? _internalFocusNode;
 
@@ -75,7 +75,7 @@ class _GrowboxTextFieldState extends State<GrowboxTextField> {
   }
 
   @override
-  void didUpdateWidget(covariant GrowboxTextField oldWidget) {
+  void didUpdateWidget(covariant FrenloTextField oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.suggestEmailDomains != oldWidget.suggestEmailDomains) {
       _attachListeners();

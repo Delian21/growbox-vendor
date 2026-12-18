@@ -5,8 +5,8 @@ import '../../core/constants/app_dimensions.dart';
 /// One table style for Dashboard, Orders and Sales:
 /// header row treatment, row height, divider colour and the cell-text
 /// contrast ladder — so columns look and read identically on every page.
-class GrowboxTable {
-  const GrowboxTable._();
+class FrenloTable {
+  const FrenloTable._();
 
   /// One divider colour for the header rule and every row border.
   static Color dividerColor(bool isDark) =>

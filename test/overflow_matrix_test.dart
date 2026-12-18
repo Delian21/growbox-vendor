@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:frenlo_vendor/app/router.dart';
 import 'package:frenlo_vendor/main.dart';
 import 'package:frenlo_vendor/shared/layouts/main_layout.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_button.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_button.dart';
 
 import 'load_roboto.dart';
 
@@ -66,8 +66,8 @@ Future<void> _pumpAt(
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
   await tester.pumpWidget(MultiProvider(
-    providers: growboxProviders(),
-    child: const GrowboxApp(),
+    providers: frenloProviders(),
+    child: const FrenloApp(),
   ));
   // One frame to build the shell, then straight to the route: the splash timer
   // is never waited on, so each combination costs a few hundred milliseconds.
@@ -162,8 +162,8 @@ void main() {
           // The pinned phone bar sits under the dock's floating edge at these
           // sizes, so invoke the button directly: the point is to lay the
           // dialog out, not to re-test the tap target.
-          final rejectButton = tester.widget<GrowboxButton>(
-            find.widgetWithText(GrowboxButton, 'Reject selected (2)'),
+          final rejectButton = tester.widget<FrenloButton>(
+            find.widgetWithText(FrenloButton, 'Reject selected (2)'),
           );
           rejectButton.onPressed!();
           await _settle(tester);

@@ -15,7 +15,7 @@ class AppColors {
   // Non-brand steps the components need: neutral disabled greys, the darker
   // steps of the destructive colour, and the two tints below `primarySurface`.
   // Anything green in a control should use the primary family above, never a
-  // literal — that is what let the GrowboxButton drift when the brand moved.
+  // literal — that is what let the FrenloButton drift when the brand moved.
   static const Color disabledSurface = Color(0xFFC8D4C8);
   static const Color disabledText = Color(0xFF94A494);
   static const Color secondaryHoverSurface = Color(0xFFD6EBD0);

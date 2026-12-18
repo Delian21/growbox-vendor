@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../shared/widgets/growbox_button.dart';
-import '../../shared/widgets/growbox_text_field.dart';
+import '../../shared/widgets/frenlo_button.dart';
+import '../../shared/widgets/frenlo_text_field.dart';
 import 'onboarding_layout.dart';
 
 class ContactDetailsScreen extends StatefulWidget {
@@ -47,7 +47,7 @@ class _ContactDetailsScreenState extends State<ContactDetailsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: GrowboxTextField(
+                        child: FrenloTextField(
                           label: 'Full Name',
                           hint: 'John Green',
                           controller: _fullNameController,
@@ -57,7 +57,7 @@ class _ContactDetailsScreenState extends State<ContactDetailsScreen> {
                       ),
                       const SizedBox(width: 16),
                       Expanded(
-                        child: GrowboxTextField(
+                        child: FrenloTextField(
                           label: 'Phone Number',
                           hint: '0805 123 4567',
                           controller: _phoneController,
@@ -71,7 +71,7 @@ class _ContactDetailsScreenState extends State<ContactDetailsScreen> {
                 }
                 return Column(
                   children: [
-                    GrowboxTextField(
+                    FrenloTextField(
                       label: 'Full Name',
                       hint: 'John Green',
                       controller: _fullNameController,
@@ -79,7 +79,7 @@ class _ContactDetailsScreenState extends State<ContactDetailsScreen> {
                       validator: (v) => v == null || v.trim().isEmpty ? 'Required' : null,
                     ),
                     const SizedBox(height: 16),
-                    GrowboxTextField(
+                    FrenloTextField(
                       label: 'Phone Number',
                       hint: '0805 123 4567',
                       controller: _phoneController,
@@ -94,7 +94,7 @@ class _ContactDetailsScreenState extends State<ContactDetailsScreen> {
             const SizedBox(height: 16),
 
             // ── Email ──
-            GrowboxTextField(
+            FrenloTextField(
               label: 'Email Address',
               hint: 'john@email.com',
               controller: _emailController,
@@ -109,7 +109,7 @@ class _ContactDetailsScreenState extends State<ContactDetailsScreen> {
             const SizedBox(height: 16),
 
             // ── Address ──
-            GrowboxTextField(
+            FrenloTextField(
               label: 'Address',
               hint: 'Abuja, FCT, Nigeria',
               controller: _addressController,
@@ -122,13 +122,13 @@ class _ContactDetailsScreenState extends State<ContactDetailsScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                GrowboxButton(
+                FrenloButton(
                   label: 'Back',
                   onPressed: () => context.go('/onboarding/business-info'),
-                  variant: GrowboxButtonVariant.outline,
+                  variant: FrenloButtonVariant.outline,
                   icon: Icons.arrow_back,
                 ),
-                GrowboxButton(
+                FrenloButton(
                   label: 'Continue',
                   onPressed: _handleContinue,
                   icon: Icons.arrow_forward,

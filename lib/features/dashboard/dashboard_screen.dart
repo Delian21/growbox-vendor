@@ -16,12 +16,12 @@ import '../../app/providers/store_provider.dart';
 import '../../data/models/order.dart';
 import '../../data/models/sales_data.dart';
 import '../../shared/utils/snackbar_helper.dart';
-import '../../shared/widgets/growbox_badge.dart';
-import '../../shared/widgets/growbox_card.dart';
-import '../../shared/widgets/growbox_page_header.dart';
-import '../../shared/widgets/growbox_status_pill.dart';
-import '../../shared/widgets/growbox_table.dart';
-import '../../shared/widgets/growbox_table_action.dart';
+import '../../shared/widgets/frenlo_badge.dart';
+import '../../shared/widgets/frenlo_card.dart';
+import '../../shared/widgets/frenlo_page_header.dart';
+import '../../shared/widgets/frenlo_status_pill.dart';
+import '../../shared/widgets/frenlo_table.dart';
+import '../../shared/widgets/frenlo_table_action.dart';
 import '../../shared/widgets/shimmer_loader.dart';
 
 enum _DateRange { all, week, twoWeeks, month }
@@ -280,14 +280,14 @@ class _DashboardScreenState extends State<DashboardScreen>
     // Store status — real StoreProvider state and a working toggle,
     // with an explicit "Store:" prefix so it can't be read as a
     // connection or session indicator.
-    return GrowboxPageHeader(
+    return FrenloPageHeader(
       subtitle: "Here's what's happening with your store today",
       trailing: InkWell(
         borderRadius: BorderRadius.circular(AppDimensions.radiusFull),
         onTap: () => context.read<StoreProvider>().toggleStoreStatus(),
         child: Builder(builder: (context) {
           final isOpen = context.watch<StoreProvider>().isOpen;
-          return GrowboxBadge(
+          return FrenloBadge(
             label: isOpen ? 'Store: Online' : 'Store: Offline',
             backgroundColor: isOpen
                 ? AppColors.successLight
@@ -344,16 +344,16 @@ class _DashboardScreenState extends State<DashboardScreen>
               ? Column(
                   key: const ValueKey('skeleton'),
                   children: [
-                    const GrowboxCard(padding: EdgeInsets.all(20), child: StatCardSkeleton()),
+                    const FrenloCard(padding: EdgeInsets.all(20), child: StatCardSkeleton()),
                     const SizedBox(height: AppDimensions.lg),
                     if (stacked)
                       const Column(
                         children: [
-                          GrowboxCard(padding: EdgeInsets.all(14), child: StatCardSkeleton()),
+                          FrenloCard(padding: EdgeInsets.all(14), child: StatCardSkeleton()),
                           SizedBox(height: AppDimensions.lg),
-                          GrowboxCard(padding: EdgeInsets.all(14), child: StatCardSkeleton()),
+                          FrenloCard(padding: EdgeInsets.all(14), child: StatCardSkeleton()),
                           SizedBox(height: AppDimensions.lg),
-                          GrowboxCard(padding: EdgeInsets.all(14), child: StatCardSkeleton()),
+                          FrenloCard(padding: EdgeInsets.all(14), child: StatCardSkeleton()),
                         ],
                       )
                     else
@@ -361,7 +361,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                         children: [
                           for (var i = 0; i < 3; i++) ...[
                             if (i > 0) const SizedBox(width: AppDimensions.lg),
-                            const Expanded(child: GrowboxCard(padding: EdgeInsets.all(14), child: StatCardSkeleton())),
+                            const Expanded(child: FrenloCard(padding: EdgeInsets.all(14), child: StatCardSkeleton())),
                           ],
                         ],
                       ),
@@ -412,7 +412,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     // All-zero week: keep a unit band so fl_chart never divides by zero.
     final top = maxY == 0 ? 1.0 : maxY;
 
-    return GrowboxCard(
+    return FrenloCard(
       padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -533,7 +533,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     // The rating has a natural ceiling (5), so it renders as an arc gauge
     // instead of the plain value row.
     if (stat.title == 'Rating') return _buildRatingStatCard(context, stat, isDark);
-    return GrowboxCard(
+    return FrenloCard(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -581,7 +581,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   // ── RATING STAT — arc gauge, because a score has a real ceiling ──
   Widget _buildRatingStatCard(BuildContext context, _StatCard stat, bool isDark) {
     final value = double.tryParse(stat.value) ?? 0;
-    return GrowboxCard(
+    return FrenloCard(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -720,7 +720,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         ? axisStep
         : axisMaxY * axisOrdersStep / axisOrdersMax;
 
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -1135,7 +1135,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     // All-time totals: the ring's shares are all-time, and the Sales
     // page's period chip must never shift the dashboard's center KPI.
     final summary = context.watch<SalesProvider>().allTimeSummary;
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         // The wide card is STRETCHED by the bento row's IntrinsicHeight to
@@ -1455,7 +1455,7 @@ class _DashboardScreenState extends State<DashboardScreen>
           ],
         ),
         const SizedBox(height: AppDimensions.sm),
-        GrowboxCard(
+        FrenloCard(
           padding: EdgeInsets.zero,
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -1468,7 +1468,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                 children: [
                   if (!isMobile) ...[
                     _buildOrdersTableHeader(isDark, showTime: showTime),
-                    GrowboxTable.headerDivider(isDark),
+                    FrenloTable.headerDivider(isDark),
                   ],
                   ...recent.map((order) =>
                       _buildOrderRow(context, order, isDark, showTime: showTime)),
@@ -1492,21 +1492,21 @@ class _DashboardScreenState extends State<DashboardScreen>
   static const double _timeColumnMinWidth = 800;
 
   Widget _buildOrdersTableHeader(bool isDark, {required bool showTime}) {
-    return GrowboxTable.headerRow(
+    return FrenloTable.headerRow(
       children: [
-        Expanded(flex: 2, child: GrowboxTable.headerCell('Order', isDark)),
-        Expanded(flex: 3, child: GrowboxTable.headerCell('Items', isDark)),
-        Expanded(flex: 2, child: GrowboxTable.headerCell('Amount', isDark)),
-        Expanded(flex: 2, child: GrowboxTable.headerCell('Status', isDark)),
+        Expanded(flex: 2, child: FrenloTable.headerCell('Order', isDark)),
+        Expanded(flex: 3, child: FrenloTable.headerCell('Items', isDark)),
+        Expanded(flex: 2, child: FrenloTable.headerCell('Amount', isDark)),
+        Expanded(flex: 2, child: FrenloTable.headerCell('Status', isDark)),
         if (showTime)
-          Expanded(flex: 1, child: GrowboxTable.headerCell('Time', isDark)),
+          Expanded(flex: 1, child: FrenloTable.headerCell('Time', isDark)),
         // Right-aligned heading over the reserved action slot — mirrors the
         // Orders table's Actions column.
         SizedBox(
           width: _actionsColWidth,
           child: Align(
             alignment: Alignment.centerRight,
-            child: GrowboxTable.headerCell('Actions', isDark),
+            child: FrenloTable.headerCell('Actions', isDark),
           ),
         ),
       ],
@@ -1521,7 +1521,7 @@ class _DashboardScreenState extends State<DashboardScreen>
 
     // Mobile: Card layout
     if (isMobile) {
-      return GrowboxTable.row(
+      return FrenloTable.row(
         isDark: isDark,
         mobile: true,
         // Percent-encode: ids start with '#', which GoRouter would
@@ -1538,9 +1538,9 @@ class _DashboardScreenState extends State<DashboardScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(order.id, style: GrowboxTable.strongStyle(isDark)),
+                        Text(order.id, style: FrenloTable.strongStyle(isDark)),
                         const SizedBox(height: 2),
-                        Text(order.customerName, style: GrowboxTable.metaStyle(isDark)),
+                        Text(order.customerName, style: FrenloTable.metaStyle(isDark)),
                       ],
                     ),
                   ),
@@ -1554,12 +1554,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          GrowboxStatusPill(status: order.status.name),
+                          FrenloStatusPill(status: order.status.name),
                           if (order.status == OrderStatus.pending) ...[
                             const SizedBox(width: 8),
                             // Same shared action as the desktop table — solid
                             // green, never a pale twin of the pill beside it.
-                            GrowboxTableAction(
+                            FrenloTableAction(
                               label: 'Accept',
                               onTap: () => _acceptOrder(context, order),
                             ),
@@ -1571,7 +1571,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                 ],
               ),
               const SizedBox(height: AppDimensions.sm),
-              Text(itemsText, style: GrowboxTable.secondaryStyle(isDark), maxLines: 2, overflow: TextOverflow.ellipsis),
+              Text(itemsText, style: FrenloTable.secondaryStyle(isDark), maxLines: 2, overflow: TextOverflow.ellipsis),
               const SizedBox(height: AppDimensions.sm),
               Row(
                 children: [
@@ -1579,7 +1579,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                     child: Text(formatCurrency(order.totalAmount),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GrowboxTable.strongStyle(isDark)),
+                        style: FrenloTable.strongStyle(isDark)),
                   ),
                   const SizedBox(width: AppDimensions.sm),
                   Flexible(
@@ -1587,7 +1587,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                         maxLines: 1,
                         textAlign: TextAlign.end,
                         overflow: TextOverflow.ellipsis,
-                        style: GrowboxTable.metaStyle(isDark)),
+                        style: FrenloTable.metaStyle(isDark)),
                   ),
                 ],
               ),
@@ -1597,7 +1597,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     }
 
     // Desktop: Table row
-    return GrowboxTable.row(
+    return FrenloTable.row(
       isDark: isDark,
       // Percent-encode: ids start with '#', which GoRouter would
       // otherwise treat as a URL fragment and drop the path parameter
@@ -1612,31 +1612,31 @@ class _DashboardScreenState extends State<DashboardScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(order.id, style: GrowboxTable.strongStyle(isDark)),
-                  Text(order.customerName, style: GrowboxTable.metaStyle(isDark)),
+                  Text(order.id, style: FrenloTable.strongStyle(isDark)),
+                  Text(order.customerName, style: FrenloTable.metaStyle(isDark)),
                 ],
               ),
             ),
             Expanded(
               flex: 3,
-              child: Text(itemsText, style: GrowboxTable.secondaryStyle(isDark), maxLines: 1, overflow: TextOverflow.ellipsis),
+              child: Text(itemsText, style: FrenloTable.secondaryStyle(isDark), maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
             Expanded(
               flex: 2,
-              child: Text(formatCurrency(order.totalAmount), style: GrowboxTable.strongStyle(isDark)),
+              child: Text(formatCurrency(order.totalAmount), style: FrenloTable.strongStyle(isDark)),
             ),
             // Status cell holds the pill — nothing else.
             Expanded(
               flex: 2,
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: GrowboxStatusPill(status: order.status.name),
+                child: FrenloStatusPill(status: order.status.name),
               ),
             ),
             if (showTime)
               Expanded(
                 flex: 1,
-                child: Text(timeAgo(order.createdAt), style: GrowboxTable.metaStyle(isDark)),
+                child: Text(timeAgo(order.createdAt), style: FrenloTable.metaStyle(isDark)),
               ),
             // Reserved actions slot — empty on rows without an action, so
             // every other column stays perfectly aligned.
@@ -1645,7 +1645,7 @@ class _DashboardScreenState extends State<DashboardScreen>
               child: Align(
                 alignment: Alignment.centerRight,
                 child: order.status == OrderStatus.pending
-                    ? GrowboxTableAction(
+                    ? FrenloTableAction(
                         label: 'Accept',
                         onTap: () => _acceptOrder(context, order),
                       )
@@ -1727,7 +1727,7 @@ class _DashboardScreenState extends State<DashboardScreen>
       ),
     ];
 
-    return GrowboxCard(
+    return FrenloCard(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

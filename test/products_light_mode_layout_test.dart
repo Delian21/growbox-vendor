@@ -7,7 +7,7 @@ import 'package:frenlo_vendor/main.dart';
 import 'package:frenlo_vendor/app/router.dart';
 import 'package:frenlo_vendor/core/constants/app_colors.dart';
 import 'package:frenlo_vendor/core/constants/app_dimensions.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_card.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_card.dart';
 
 import 'load_roboto.dart';
 
@@ -37,8 +37,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
 
     // Splash (1s) → login, matching the boot test.
@@ -68,16 +68,16 @@ void main() {
         reason: 'header should show the Products page title');
 
     // The card wrapping a product name — excludes the search bar, which is
-    // also a GrowboxCard.
+    // also a FrenloCard.
     Finder cardFor(String product) => find
-        .ancestor(of: find.text(product), matching: find.byType(GrowboxCard))
+        .ancestor(of: find.text(product), matching: find.byType(FrenloCard))
         .first;
 
     // ── 2. List view: cards get the shared bottom inset ──
     await tester.tap(find.byIcon(Icons.view_list_rounded));
     await tester.pumpAndSettle();
 
-    final listCard = tester.widget<GrowboxCard>(cardFor('Fresh Tomatoes'));
+    final listCard = tester.widget<FrenloCard>(cardFor('Fresh Tomatoes'));
     expect(
       listCard.padding,
       const EdgeInsets.fromLTRB(AppDimensions.lg, AppDimensions.lg,
@@ -181,8 +181,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
@@ -227,16 +227,16 @@ void main() {
     }
 
     // ── Borders: card + search bar + unselected chips vs the page ──
-    final tomatoCard = tester.widget<GrowboxCard>(find
+    final tomatoCard = tester.widget<FrenloCard>(find
         .ancestor(
-            of: find.text('Fresh Tomatoes'), matching: find.byType(GrowboxCard))
+            of: find.text('Fresh Tomatoes'), matching: find.byType(FrenloCard))
         .first);
     expect(tomatoCard.borderColor, AppColors.border,
         reason: 'grid cards get the separation border');
     expect(tomatoCard.borderWidth, 1);
-    final searchBar = tester.widget<GrowboxCard>(find
+    final searchBar = tester.widget<FrenloCard>(find
         .ancestor(
-            of: find.byType(TextField), matching: find.byType(GrowboxCard))
+            of: find.byType(TextField), matching: find.byType(FrenloCard))
         .first);
     expect(searchBar.borderColor, AppColors.border);
     final unselectedChip = tester.widget<FilterChip>(

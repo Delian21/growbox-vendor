@@ -8,7 +8,7 @@ import 'package:frenlo_vendor/app/providers/orders_provider.dart';
 import 'package:frenlo_vendor/app/router.dart';
 import 'package:frenlo_vendor/core/constants/app_colors.dart';
 import 'package:frenlo_vendor/features/orders/orders_screen.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_button.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_button.dart';
 
 import 'load_roboto.dart';
 
@@ -44,8 +44,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
 
     // Splash (1s) → login, matching the other app tests.
@@ -193,8 +193,8 @@ void main() {
 
     // Both pending Reject buttons use the ghost danger variant.
     final ghosts = tester
-        .widgetList<GrowboxButton>(find.byType(GrowboxButton))
-        .where((b) => b.variant == GrowboxButtonVariant.dangerOutline);
+        .widgetList<FrenloButton>(find.byType(FrenloButton))
+        .where((b) => b.variant == FrenloButtonVariant.dangerOutline);
     expect(ghosts, hasLength(2),
         reason: 'mobile Reject should be outlined, not solid red');
 

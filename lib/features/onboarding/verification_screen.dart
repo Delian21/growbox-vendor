@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../shared/widgets/growbox_button.dart';
+import '../../shared/widgets/frenlo_button.dart';
 import 'onboarding_layout.dart';
 
 class VerificationScreen extends StatefulWidget {
@@ -59,13 +59,13 @@ class _VerificationScreenState extends State<VerificationScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              GrowboxButton(
+              FrenloButton(
                 label: 'Back',
                 onPressed: () => context.go('/onboarding/contact-details'),
-                variant: GrowboxButtonVariant.outline,
+                variant: FrenloButtonVariant.outline,
                 icon: Icons.arrow_back,
               ),
-              GrowboxButton(
+              FrenloButton(
                 label: 'Continue',
                 onPressed: _handleContinue,
                 icon: Icons.arrow_forward,

@@ -21,10 +21,10 @@ import '../../core/constants/app_dimensions.dart';
 ///
 /// Unknown keys render nothing, matching the old per-page switches'
 /// `SizedBox.shrink()` fallback.
-class GrowboxStatusPill extends StatelessWidget {
+class FrenloStatusPill extends StatelessWidget {
   final String status;
 
-  const GrowboxStatusPill({super.key, required this.status});
+  const FrenloStatusPill({super.key, required this.status});
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +37,7 @@ class GrowboxStatusPill extends StatelessWidget {
     final Color fg = isDark ? spec.darkText : spec.lightText;
 
     return Container(
-      // Same metrics as GrowboxBadge(isSmall: true) so pills keep their
+      // Same metrics as FrenloBadge(isSmall: true) so pills keep their
       // size when pages swap them in.
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(

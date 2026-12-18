@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'dart:ui';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../shared/widgets/growbox_button.dart';
-import '../../shared/widgets/growbox_text_field.dart';
+import '../../shared/widgets/frenlo_button.dart';
+import '../../shared/widgets/frenlo_text_field.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
@@ -117,7 +117,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           const SizedBox(height: 28),
 
                           // ── New Password ──
-                          GrowboxTextField(
+                          FrenloTextField(
                             label: 'New Password',
                             hint: 'Enter new password',
                             controller: _passwordController,
@@ -145,7 +145,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           const SizedBox(height: 16),
 
                           // ── Confirm Password ──
-                          GrowboxTextField(
+                          FrenloTextField(
                             label: 'Confirm Password',
                             hint: 'Re-enter password',
                             controller: _confirmController,
@@ -173,7 +173,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           const SizedBox(height: 28),
 
                           // ── Reset Button ──
-                          GrowboxButton(
+                          FrenloButton(
                             label: 'Reset Password',
                             onPressed: _isLoading ? null : _handleReset,
                             isExpanded: true,

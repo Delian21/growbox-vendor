@@ -17,8 +17,8 @@ Future<AuthProvider> pumpShell(WidgetTester tester) async {
   addTearDown(tester.view.reset);
 
   await tester.pumpWidget(MultiProvider(
-    providers: growboxProviders(),
-    child: const GrowboxApp(),
+    providers: frenloProviders(),
+    child: const FrenloApp(),
   ));
 
   // Splash (1s) → login, then straight into the shell, as the other app tests
@@ -47,7 +47,7 @@ void main() {
     // Two words → two initials (AuthProvider's real business name).
     expect(MainLayout.vendorInitials('Farm Fresh Enterprises'), 'FF');
     // One word → its single initial.
-    expect(MainLayout.vendorInitials('Growbox'), 'G');
+    expect(MainLayout.vendorInitials('Frenlo'), 'G');
     // Empty / whitespace / missing → a neutral fallback, never a blank avatar.
     expect(MainLayout.vendorInitials(''), '?');
     expect(MainLayout.vendorInitials('   '), '?');

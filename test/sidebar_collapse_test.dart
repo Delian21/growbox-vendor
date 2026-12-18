@@ -36,7 +36,7 @@ Future<void> pumpMainLayout(WidgetTester tester) async {
   addTearDown(router.dispose);
 
   await tester.pumpWidget(MultiProvider(
-    providers: growboxProviders(),
+    providers: frenloProviders(),
     child: MaterialApp.router(routerConfig: router),
   ));
   await tester.pumpAndSettle();

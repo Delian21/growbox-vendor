@@ -6,8 +6,8 @@ import '../../core/constants/app_dimensions.dart';
 import '../../data/models/notification.dart';
 import '../../data/mock/mock_images.dart';
 import '../../app/providers/notifications_provider.dart';
-import '../../shared/widgets/growbox_card.dart';
-import '../../shared/widgets/growbox_empty_state.dart';
+import '../../shared/widgets/frenlo_card.dart';
+import '../../shared/widgets/frenlo_empty_state.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -234,7 +234,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
           SnackBar(content: const Text('Notification deleted'), backgroundColor: AppColors.darkSurface, behavior: SnackBarBehavior.floating, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
         );
       },
-      child: GrowboxCard(
+      child: FrenloCard(
         padding: EdgeInsets.zero,
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
@@ -337,7 +337,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
 
   // ── EMPTY STATE ──
   Widget _buildEmptyState(bool isDark) {
-    return GrowboxEmptyState(
+    return FrenloEmptyState(
       icon: Icons.notifications_off_outlined,
       title: 'No notifications',
       subtitle: "You're all caught up!",

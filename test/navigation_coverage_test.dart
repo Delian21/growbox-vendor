@@ -78,8 +78,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1)); // splash
     await tester.pumpAndSettle();

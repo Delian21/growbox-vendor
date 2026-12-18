@@ -3,7 +3,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 
 /// Visual treatment for a compact in-table action.
-enum GrowboxTableActionVariant {
+enum FrenloTableActionVariant {
   /// Solid brand-green fill — the primary row action (Accept).
   solid,
 
@@ -22,7 +22,7 @@ enum GrowboxTableActionVariant {
 /// the Orders table's desktop rows and the Sales transactions table, so
 /// every page shows the IDENTICAL button: 10×5 padding, 12/w600 label,
 /// radiusMd — solid green for Accept, outlined red for Reject, neutral for
-/// View. Deliberately smaller than [GrowboxButton], which is sized for
+/// View. Deliberately smaller than [FrenloButton], which is sized for
 /// card-level actions (24×14 padding); in-table actions must sit on one
 /// line with the row they belong to.
 ///
@@ -31,10 +31,10 @@ enum GrowboxTableActionVariant {
 /// depth, dark washes the shared surface tint over it (a flat brand green
 /// on a dark card barely moves). Without a pointer over it, the rendering is
 /// exactly the old stateless button.
-class GrowboxTableAction extends StatefulWidget {
+class FrenloTableAction extends StatefulWidget {
   final String label;
   final VoidCallback onTap;
-  final GrowboxTableActionVariant variant;
+  final FrenloTableActionVariant variant;
 
   /// Shows a small spinner in place of the label (a change is in flight) and
   /// blocks taps, so the action cannot be fired twice.
@@ -43,20 +43,20 @@ class GrowboxTableAction extends StatefulWidget {
   /// Dimmed and non-interactive while another action on the row is running.
   final bool isEnabled;
 
-  const GrowboxTableAction({
+  const FrenloTableAction({
     super.key,
     required this.label,
     required this.onTap,
-    this.variant = GrowboxTableActionVariant.solid,
+    this.variant = FrenloTableActionVariant.solid,
     this.isLoading = false,
     this.isEnabled = true,
   });
 
   @override
-  State<GrowboxTableAction> createState() => _GrowboxTableActionState();
+  State<FrenloTableAction> createState() => _FrenloTableActionState();
 }
 
-class _GrowboxTableActionState extends State<GrowboxTableAction> {
+class _FrenloTableActionState extends State<FrenloTableAction> {
   /// True while the pointer is over the button — drives the hover fill.
   bool _hovered = false;
 
@@ -72,14 +72,14 @@ class _GrowboxTableActionState extends State<GrowboxTableAction> {
     // Resting colours are identical to the old stateless build — only the
     // hover state reads the theme.
     final (:background, :border, :label) = switch (widget.variant) {
-      GrowboxTableActionVariant.solid => (
+      FrenloTableActionVariant.solid => (
           background: _hovered
               ? (isDark ? AppColors.primaryLight : AppColors.primaryDark)
               : AppColors.primary,
           border: null,
           label: Colors.white,
         ),
-      GrowboxTableActionVariant.outline => (
+      FrenloTableActionVariant.outline => (
           // A tint, never a saturated red fill — that would outweigh the
           // Accept button sitting beside it.
           background: _hovered
@@ -90,7 +90,7 @@ class _GrowboxTableActionState extends State<GrowboxTableAction> {
           border: AppColors.error,
           label: AppColors.error,
         ),
-      GrowboxTableActionVariant.neutral => (
+      FrenloTableActionVariant.neutral => (
           background: _hovered
               ? (isDark
                   ? AppColors.darkPrimarySurface

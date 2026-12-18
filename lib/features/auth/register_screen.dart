@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'dart:ui';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../shared/widgets/growbox_button.dart';
-import '../../shared/widgets/growbox_text_field.dart';
+import '../../shared/widgets/frenlo_button.dart';
+import '../../shared/widgets/frenlo_text_field.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -110,7 +110,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 28),
 
                           // ── Full Name ──
-                          GrowboxTextField(
+                          FrenloTextField(
                             label: 'Full Name',
                             hint: 'e.g. Farm Fresh Enterprises',
                             controller: _nameController,
@@ -129,7 +129,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 16),
 
                           // ── Email ──
-                          GrowboxTextField(
+                          FrenloTextField(
                             label: 'Email Address',
                             hint: 'vendor@growbox.com',
                             controller: _emailController,
@@ -150,7 +150,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 16),
 
                           // ── Phone ──
-                          GrowboxTextField(
+                          FrenloTextField(
                             label: 'Phone Number',
                             hint: '+234 800 000 0000',
                             controller: _phoneController,
@@ -170,7 +170,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 16),
 
                           // ── Password ──
-                          GrowboxTextField(
+                          FrenloTextField(
                             label: 'Password',
                             hint: 'Create a strong password',
                             controller: _passwordController,
@@ -200,7 +200,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 16),
 
                           // ── Confirm Password ──
-                          GrowboxTextField(
+                          FrenloTextField(
                             label: 'Confirm Password',
                             hint: 'Re-enter your password',
                             controller: _confirmPasswordController,
@@ -252,7 +252,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           const SizedBox(height: 8),
 
                           // ── Sign Up Button ──
-                          GrowboxButton(
+                          FrenloButton(
                             label: 'Create Account',
                             onPressed: (_agreeTerms && !_isLoading) ? _handleRegister : null,
                             isExpanded: true,

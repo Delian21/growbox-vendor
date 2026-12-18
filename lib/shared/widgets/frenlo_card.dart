@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 
-class GrowboxCard extends StatelessWidget {
+class FrenloCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry? padding;
   final bool hasBorder;
@@ -16,7 +16,7 @@ class GrowboxCard extends StatelessWidget {
   final Color? backgroundColor;
   final Clip clipBehavior;
 
-  const GrowboxCard({
+  const FrenloCard({
     super.key,
     required this.child,
     this.padding,

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 
-class GrowboxSkeleton extends StatelessWidget {
+class FrenloSkeleton extends StatelessWidget {
   final double width;
   final double height;
   final double borderRadius;
 
-  const GrowboxSkeleton({
+  const FrenloSkeleton({
     super.key,
     required this.width,
     required this.height,
@@ -26,8 +26,8 @@ class GrowboxSkeleton extends StatelessWidget {
   }
 }
 
-class GrowboxSkeletonCard extends StatelessWidget {
-  const GrowboxSkeletonCard({super.key});
+class FrenloSkeletonCard extends StatelessWidget {
+  const FrenloSkeletonCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -41,21 +41,21 @@ class GrowboxSkeletonCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const GrowboxSkeleton(width: 120, height: 14),
+          const FrenloSkeleton(width: 120, height: 14),
           const SizedBox(height: 12),
-          const GrowboxSkeleton(width: 80, height: 32),
+          const FrenloSkeleton(width: 80, height: 32),
           const SizedBox(height: 12),
-          const GrowboxSkeleton(width: 160, height: 12),
+          const FrenloSkeleton(width: 160, height: 12),
         ],
       ),
     );
   }
 }
 
-class GrowboxSkeletonTable extends StatelessWidget {
+class FrenloSkeletonTable extends StatelessWidget {
   final int rows;
 
-  const GrowboxSkeletonTable({super.key, this.rows = 5});
+  const FrenloSkeletonTable({super.key, this.rows = 5});
 
   @override
   Widget build(BuildContext context) {
@@ -66,19 +66,19 @@ class GrowboxSkeletonTable extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 12),
           child: Row(
             children: [
-              const GrowboxSkeleton(width: 40, height: 40, borderRadius: 20),
+              const FrenloSkeleton(width: 40, height: 40, borderRadius: 20),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const GrowboxSkeleton(width: 150, height: 14),
+                    const FrenloSkeleton(width: 150, height: 14),
                     const SizedBox(height: 6),
-                    const GrowboxSkeleton(width: 100, height: 12),
+                    const FrenloSkeleton(width: 100, height: 12),
                   ],
                 ),
               ),
-              const GrowboxSkeleton(width: 80, height: 28, borderRadius: 14),
+              const FrenloSkeleton(width: 80, height: 28, borderRadius: 14),
             ],
           ),
         ),

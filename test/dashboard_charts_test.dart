@@ -12,7 +12,7 @@ import 'package:frenlo_vendor/app/router.dart';
 import 'package:frenlo_vendor/core/utils/formatters.dart';
 import 'package:frenlo_vendor/data/models/order.dart';
 import 'package:frenlo_vendor/features/dashboard/dashboard_screen.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_card.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_card.dart';
 
 import 'load_roboto.dart';
 
@@ -52,8 +52,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
 
     // Splash (1s) → login, matching the boot test.
@@ -187,8 +187,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
@@ -211,7 +211,7 @@ void main() {
     final categoryCard = find
         .ancestor(
             of: find.text('Sales by Category'),
-            matching: find.byType(GrowboxCard))
+            matching: find.byType(FrenloCard))
         .first;
     final cardRect = tester.getRect(categoryCard);
     // The donut grows into the inner width the legend column doesn't need.
@@ -244,8 +244,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
@@ -266,7 +266,7 @@ void main() {
     // Total Revenue, scoped by its unique title — the ring center KPI and
     // the top-category line show the same number and must not count here.
     final revenueCard = find.ancestor(
-        of: find.text('Total Revenue'), matching: find.byType(GrowboxCard));
+        of: find.text('Total Revenue'), matching: find.byType(FrenloCard));
     expect(revenueCard, findsOneWidget);
     expect(find.descendant(of: revenueCard, matching: find.text(revenue)),
         findsOneWidget,
@@ -275,7 +275,7 @@ void main() {
     // Orders stat — 'Orders' is also a nav label and a chart legend key;
     // the stats grid renders first, so its card is the first ancestor.
     final ordersStatCard = find
-        .ancestor(of: find.text('Orders'), matching: find.byType(GrowboxCard))
+        .ancestor(of: find.text('Orders'), matching: find.byType(FrenloCard))
         .first;
     expect(
         find.descendant(
@@ -322,8 +322,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
@@ -386,8 +386,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();

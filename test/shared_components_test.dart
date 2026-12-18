@@ -14,20 +14,20 @@ import 'package:frenlo_vendor/features/dashboard/dashboard_screen.dart';
 import 'package:frenlo_vendor/features/orders/orders_screen.dart';
 import 'package:frenlo_vendor/features/products/products_screen.dart';
 import 'package:frenlo_vendor/features/sales/sales_screen.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_filter_chip.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_page_header.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_status_pill.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_table.dart';
-import 'package:frenlo_vendor/shared/widgets/growbox_table_action.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_filter_chip.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_page_header.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_status_pill.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_table.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_table_action.dart';
 
 import 'load_roboto.dart';
 
 /// Coverage for the shared-component pass:
-///  * GrowboxFilterChip — one border/fill/label treatment, optional count.
-///  * GrowboxStatusPill — light look unchanged, dark low-opacity tint with
+///  * FrenloFilterChip — one border/fill/label treatment, optional count.
+///  * FrenloStatusPill — light look unchanged, dark low-opacity tint with
 ///    contrast-raised text (WCAG-checked), leading dot, unknown-key no-op.
-///  * GrowboxPageHeader — subtitle-only by default (no top-bar duplication).
-///  * GrowboxTable — shared paddings, dividers and the text-contrast ladder.
+///  * FrenloPageHeader — subtitle-only by default (no top-bar duplication).
+///  * FrenloTable — shared paddings, dividers and the text-contrast ladder.
 ///  * Pages render the shared pieces and no longer repeat their title.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -70,7 +70,7 @@ void main() {
   Container pillBox(WidgetTester tester) =>
       tester.widgetList<Container>(
         find.descendant(
-          of: find.byType(GrowboxStatusPill),
+          of: find.byType(FrenloStatusPill),
           matching: find.byType(Container),
         ),
       ).first;
@@ -78,7 +78,7 @@ void main() {
   Color pillFill(WidgetTester tester) =>
       (pillBox(tester).decoration! as BoxDecoration).color!;
 
-  /// Unwraps GrowboxTable.row()'s shell (Container, or InkWell when tappable).
+  /// Unwraps FrenloTable.row()'s shell (Container, or InkWell when tappable).
   Container rowShell(Widget row) =>
       row is Container ? row : (row as InkWell).child as Container;
 
@@ -94,8 +94,8 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MultiProvider(
-      providers: growboxProviders(),
-      child: const GrowboxApp(),
+      providers: frenloProviders(),
+      child: const FrenloApp(),
     ));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
@@ -104,12 +104,12 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  // ── GrowboxFilterChip ────────────────────────────────────────────────
+  // ── FrenloFilterChip ────────────────────────────────────────────────
 
-  group('GrowboxFilterChip', () {
+  group('FrenloFilterChip', () {
     testWidgets('light unselected chips carry a visible border', (tester) async {
       await tester.pumpWidget(themed(
-        const GrowboxFilterChip(
+        const FrenloFilterChip(
           label: 'Vegetables',
           selected: false,
           onSelected: _noop,
@@ -128,7 +128,7 @@ void main() {
     testWidgets('dark unselected chips use the dark border token',
         (tester) async {
       await tester.pumpWidget(themed(
-        const GrowboxFilterChip(
+        const FrenloFilterChip(
           label: 'Vegetables',
           selected: false,
           onSelected: _noop,
@@ -144,7 +144,7 @@ void main() {
     testWidgets('selected style is identical in both themes', (tester) async {
       for (final brightness in [Brightness.light, Brightness.dark]) {
         await tester.pumpWidget(themed(
-          const GrowboxFilterChip(
+          const FrenloFilterChip(
             label: 'All',
             selected: true,
             onSelected: _noop,
@@ -162,7 +162,7 @@ void main() {
 
     testWidgets('optional count renders as "Label (n)"', (tester) async {
       await tester.pumpWidget(themed(
-        const GrowboxFilterChip(
+        const FrenloFilterChip(
           label: 'Pending',
           count: 3,
           selected: false,
@@ -175,25 +175,25 @@ void main() {
     });
   });
 
-  // ── GrowboxStatusPill ────────────────────────────────────────────────
+  // ── FrenloStatusPill ────────────────────────────────────────────────
 
-  group('GrowboxStatusPill', () {
+  group('FrenloStatusPill', () {
     testWidgets('light keeps the current look: pastel fill + status text',
         (tester) async {
       await tester.pumpWidget(
-          themed(const GrowboxStatusPill(status: 'pending'), Brightness.light));
+          themed(const FrenloStatusPill(status: 'pending'), Brightness.light));
       expect(pillFill(tester), AppColors.pendingLight);
       final label = tester.widget<Text>(find.text('Pending'));
       expect(label.style?.color, AppColors.pending);
       expect(label.style?.fontSize, 11);
       expect(label.style?.fontWeight, FontWeight.w700);
-      // Same hug-the-text padding as GrowboxBadge(isSmall: true).
+      // Same hug-the-text padding as FrenloBadge(isSmall: true).
       expect(pillBox(tester).padding,
           const EdgeInsets.symmetric(horizontal: 8, vertical: 2));
       // Leading dot in the text colour (second container in the pill).
       final dot = tester.widgetList<Container>(
         find.descendant(
-          of: find.byType(GrowboxStatusPill),
+          of: find.byType(FrenloStatusPill),
           matching: find.byType(Container),
         ),
       ).last;
@@ -203,7 +203,7 @@ void main() {
 
     testWidgets('light ready pill unchanged', (tester) async {
       await tester.pumpWidget(
-          themed(const GrowboxStatusPill(status: 'ready'), Brightness.light));
+          themed(const FrenloStatusPill(status: 'ready'), Brightness.light));
       expect(pillFill(tester), AppColors.readyLight);
       expect(
         tester.widget<Text>(find.text('Ready')).style?.color,
@@ -214,7 +214,7 @@ void main() {
     testWidgets('dark pill: low-opacity status tint, full-strength text',
         (tester) async {
       await tester.pumpWidget(
-          themed(const GrowboxStatusPill(status: 'completed'), Brightness.dark));
+          themed(const FrenloStatusPill(status: 'completed'), Brightness.dark));
       final fill = pillFill(tester);
       // Low-opacity tint of the status colour…
       expect(fill.a, moreOrLessEquals(0.16, epsilon: 0.01));
@@ -271,7 +271,7 @@ void main() {
       };
       for (final entry in labels.entries) {
         await tester.pumpWidget(
-            themed(GrowboxStatusPill(status: entry.key), Brightness.light));
+            themed(FrenloStatusPill(status: entry.key), Brightness.light));
         expect(find.text(entry.value), findsOneWidget,
             reason: 'status ${entry.key} must map to ${entry.value}');
       }
@@ -279,19 +279,19 @@ void main() {
 
     testWidgets('unknown status renders nothing', (tester) async {
       await tester.pumpWidget(themed(
-          const GrowboxStatusPill(status: 'refunded'), Brightness.light));
-      expect(find.byType(GrowboxStatusPill), findsOneWidget);
+          const FrenloStatusPill(status: 'refunded'), Brightness.light));
+      expect(find.byType(FrenloStatusPill), findsOneWidget);
       expect(find.text('Refunded'), findsNothing);
       expect(find.byType(Text), findsNothing);
     });
   });
 
-  // ── GrowboxPageHeader ────────────────────────────────────────────────
+  // ── FrenloPageHeader ────────────────────────────────────────────────
 
-  group('GrowboxPageHeader', () {
+  group('FrenloPageHeader', () {
     testWidgets('subtitle only: no second (repeated) title line', (tester) async {
       await tester.pumpWidget(themed(
-        const GrowboxPageHeader(subtitle: '7 total orders'),
+        const FrenloPageHeader(subtitle: '7 total orders'),
         Brightness.light,
       ));
       expect(find.text('7 total orders'), findsOneWidget);
@@ -306,7 +306,7 @@ void main() {
     testWidgets('optional title renders the established 24/w700 pattern',
         (tester) async {
       await tester.pumpWidget(themed(
-        const GrowboxPageHeader(title: 'Order #1', subtitle: 'Details'),
+        const FrenloPageHeader(title: 'Order #1', subtitle: 'Details'),
         Brightness.light,
       ));
       final title = tester.widget<Text>(find.text('Order #1'));
@@ -317,7 +317,7 @@ void main() {
 
     testWidgets('trailing slot renders on the right', (tester) async {
       await tester.pumpWidget(themed(
-        const GrowboxPageHeader(
+        const FrenloPageHeader(
           subtitle: 'x',
           trailing: Text('ACTION'),
         ),
@@ -327,41 +327,41 @@ void main() {
     });
   });
 
-  // ── GrowboxTable ─────────────────────────────────────────────────────
+  // ── FrenloTable ─────────────────────────────────────────────────────
 
-  group('GrowboxTable', () {
+  group('FrenloTable', () {
     test('header cell uses the shared heading style', () {
-      final cell = GrowboxTable.headerCell('Order', false) as Text;
+      final cell = FrenloTable.headerCell('Order', false) as Text;
       expect(cell.style?.fontSize, 12);
       expect(cell.style?.fontWeight, FontWeight.w600);
       expect(cell.style?.letterSpacing, 0.5);
       expect(cell.style?.color, AppColors.textTertiary);
 
-      final darkCell = GrowboxTable.headerCell('Order', true) as Text;
+      final darkCell = FrenloTable.headerCell('Order', true) as Text;
       expect(darkCell.style?.color, AppColors.darkTextTertiary);
     });
 
     test('header row padding and divider are shared', () {
-      final header = GrowboxTable.headerRow(children: const []) as Padding;
+      final header = FrenloTable.headerRow(children: const []) as Padding;
       expect(header.padding,
           const EdgeInsets.symmetric(horizontal: AppDimensions.lg, vertical: AppDimensions.md));
       expect(header.child, isA<Row>());
 
-      final lightDivider = GrowboxTable.headerDivider(false) as Divider;
+      final lightDivider = FrenloTable.headerDivider(false) as Divider;
       expect(lightDivider.height, 1);
       expect(lightDivider.color, AppColors.border);
-      final darkDivider = GrowboxTable.headerDivider(true) as Divider;
+      final darkDivider = FrenloTable.headerDivider(true) as Divider;
       expect(darkDivider.color, AppColors.darkBorder);
     });
 
     test('row shell: shared paddings and 0.5px divider', () {
-      final desktop = rowShell(GrowboxTable.row(
+      final desktop = rowShell(FrenloTable.row(
         isDark: false,
         child: const Text('desktop'),
       ));
       expect(desktop.padding,
           const EdgeInsets.symmetric(horizontal: AppDimensions.lg, vertical: AppDimensions.md));
-      final mobile = rowShell(GrowboxTable.row(
+      final mobile = rowShell(FrenloTable.row(
         isDark: false,
         mobile: true,
         child: const Text('mobile'),
@@ -371,7 +371,7 @@ void main() {
       final border = (desktop.decoration! as BoxDecoration).border! as Border;
       expect(border.bottom.width, 0.5);
       expect(border.bottom.color, AppColors.border);
-      final darkBorder = (rowShell(GrowboxTable.row(
+      final darkBorder = (rowShell(FrenloTable.row(
         isDark: true,
         child: const Text('d'),
       )).decoration! as BoxDecoration).border! as Border;
@@ -379,7 +379,7 @@ void main() {
     });
 
     test('row onTap wraps the shell in an InkWell', () {
-      final shell = GrowboxTable.row(
+      final shell = FrenloTable.row(
         isDark: false,
         onTap: () {},
         child: const Text('row'),
@@ -390,23 +390,23 @@ void main() {
 
     test('cell contrast ladder is stable', () {
       for (final isDark in [false, true]) {
-        final strong = GrowboxTable.strongStyle(isDark);
+        final strong = FrenloTable.strongStyle(isDark);
         expect(strong.fontSize, 14);
         expect(strong.fontWeight, FontWeight.w600);
         expect(strong.color,
             isDark ? AppColors.darkTextPrimary : AppColors.textPrimary);
 
-        final secondary = GrowboxTable.secondaryStyle(isDark);
+        final secondary = FrenloTable.secondaryStyle(isDark);
         expect(secondary.fontSize, 13);
         expect(secondary.color,
             isDark ? AppColors.darkTextSecondary : AppColors.textSecondary);
 
-        final meta = GrowboxTable.metaStyle(isDark);
+        final meta = FrenloTable.metaStyle(isDark);
         expect(meta.fontSize, 12);
         expect(meta.color,
             isDark ? AppColors.darkTextSecondary : AppColors.textSecondary);
 
-        final muted = GrowboxTable.mutedStyle(isDark);
+        final muted = FrenloTable.mutedStyle(isDark);
         expect(muted.fontSize, 11);
         expect(muted.color,
             isDark ? AppColors.darkTextTertiary : AppColors.textTertiary);
@@ -414,13 +414,13 @@ void main() {
     });
   });
 
-  // ── GrowboxTableAction ───────────────────────────────────────────────
+  // ── FrenloTableAction ───────────────────────────────────────────────
 
-  group('GrowboxTableAction', () {
+  group('FrenloTableAction', () {
     /// The button's Container — the only one in its subtree.
     BoxDecoration actionDecoration(WidgetTester tester) =>
         (tester.widget<Container>(find.descendant(
-              of: find.byType(GrowboxTableAction),
+              of: find.byType(FrenloTableAction),
               matching: find.byType(Container),
             ))
             .decoration! as BoxDecoration);
@@ -444,7 +444,7 @@ void main() {
 
     /// Moves the parked pointer onto the button and lets the hover rebuild run.
     Future<void> hoverOn(WidgetTester tester, TestGesture pointer) async {
-      await pointer.moveTo(tester.getCenter(find.byType(GrowboxTableAction)));
+      await pointer.moveTo(tester.getCenter(find.byType(FrenloTableAction)));
       await tester.pump();
     }
 
@@ -453,7 +453,7 @@ void main() {
       final pointer = await addParkedMouse(tester);
       for (final brightness in [Brightness.light, Brightness.dark]) {
         await tester.pumpWidget(themed(
-          const GrowboxTableAction(label: 'Accept', onTap: _tap),
+          const FrenloTableAction(label: 'Accept', onTap: _tap),
           brightness,
         ));
         // Settle MaterialApp's theme animation — otherwise the second
@@ -467,7 +467,7 @@ void main() {
             reason: 'hover must visibly move the fill in $brightness');
 
         final region = tester.widget<MouseRegion>(find.descendant(
-          of: find.byType(GrowboxTableAction),
+          of: find.byType(FrenloTableAction),
           matching: find.byType(MouseRegion),
         ));
         expect(region.cursor, SystemMouseCursors.click,
@@ -484,9 +484,9 @@ void main() {
       final pointer = await addParkedMouse(tester);
       for (final brightness in [Brightness.light, Brightness.dark]) {
         await tester.pumpWidget(themed(
-          const GrowboxTableAction(
+          const FrenloTableAction(
             label: 'Reject',
-            variant: GrowboxTableActionVariant.outline,
+            variant: FrenloTableActionVariant.outline,
             onTap: _tap,
           ),
           brightness,
@@ -516,9 +516,9 @@ void main() {
       final pointer = await addParkedMouse(tester);
       for (final brightness in [Brightness.light, Brightness.dark]) {
         await tester.pumpWidget(themed(
-          const GrowboxTableAction(
+          const FrenloTableAction(
             label: 'View',
-            variant: GrowboxTableActionVariant.neutral,
+            variant: FrenloTableActionVariant.neutral,
             onTap: _tap,
           ),
           brightness,
@@ -561,7 +561,7 @@ void main() {
 
     testWidgets('pointer leaving restores the resting fill', (tester) async {
       await tester.pumpWidget(themed(
-        const GrowboxTableAction(label: 'Accept', onTap: _tap),
+        const FrenloTableAction(label: 'Accept', onTap: _tap),
         Brightness.light,
       ));
       await tester.pumpAndSettle();
@@ -572,7 +572,7 @@ void main() {
 
       // Scoped to the button — MaterialApp's tree carries MouseRegions too.
       final region = tester.widget<MouseRegion>(find.descendant(
-        of: find.byType(GrowboxTableAction),
+        of: find.byType(FrenloTableAction),
         matching: find.byType(MouseRegion),
       ));
       expect(region.cursor, SystemMouseCursors.click);
@@ -590,7 +590,7 @@ void main() {
     testWidgets('Orders (light): shared header/chips/pills, no repeated title',
         (tester) async {
       await pumpRoute(tester, themeModeIndex: 1, route: '/orders');
-      expect(find.byType(GrowboxPageHeader), findsOneWidget);
+      expect(find.byType(FrenloPageHeader), findsOneWidget);
       expect(find.textContaining('total orders'), findsOneWidget);
       // The top bar shows "Orders"; the page must not repeat it.
       expect(
@@ -600,8 +600,8 @@ void main() {
         ),
         findsNothing,
       );
-      expect(find.byType(GrowboxFilterChip), findsWidgets);
-      expect(find.byType(GrowboxStatusPill), findsWidgets);
+      expect(find.byType(FrenloFilterChip), findsWidgets);
+      expect(find.byType(FrenloStatusPill), findsWidgets);
     });
 
     testWidgets('Orders (dark): pills use the dark tint treatment',
@@ -614,9 +614,9 @@ void main() {
 
     testWidgets('Sales (light): shared chips, header and pills', (tester) async {
       await pumpRoute(tester, themeModeIndex: 1, route: '/sales');
-      expect(find.byType(GrowboxPageHeader), findsOneWidget);
-      expect(find.byType(GrowboxFilterChip), findsNWidgets(4));
-      expect(find.byType(GrowboxStatusPill), findsWidgets);
+      expect(find.byType(FrenloPageHeader), findsOneWidget);
+      expect(find.byType(FrenloFilterChip), findsNWidgets(4));
+      expect(find.byType(FrenloStatusPill), findsWidgets);
       expect(
         find.descendant(
           of: find.byType(SalesScreen),
@@ -629,8 +629,8 @@ void main() {
     testWidgets('Products (light): shared chips and subtitle header',
         (tester) async {
       await pumpRoute(tester, themeModeIndex: 1, route: '/products');
-      expect(find.byType(GrowboxPageHeader), findsOneWidget);
-      expect(find.byType(GrowboxFilterChip), findsWidgets);
+      expect(find.byType(FrenloPageHeader), findsOneWidget);
+      expect(find.byType(FrenloFilterChip), findsWidgets);
       expect(find.textContaining('products listed'), findsOneWidget);
       // No in-page "Products"/"My Products" heading — the top bar owns it.
       expect(
@@ -646,13 +646,13 @@ void main() {
     testWidgets('Dashboard (light): shared header with trailing store badge',
         (tester) async {
       await pumpRoute(tester, themeModeIndex: 1, route: '/dashboard');
-      expect(find.byType(GrowboxPageHeader), findsOneWidget);
+      expect(find.byType(FrenloPageHeader), findsOneWidget);
       expect(
         find.text("Here's what's happening with your store today"),
         findsOneWidget,
       );
       expect(find.textContaining('Store:'), findsOneWidget);
-      expect(find.byType(GrowboxStatusPill), findsWidgets);
+      expect(find.byType(FrenloStatusPill), findsWidgets);
       expect(
         find.descendant(
           of: find.byType(DashboardScreen),

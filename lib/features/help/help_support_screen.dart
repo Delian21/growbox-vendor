@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../shared/widgets/growbox_card.dart';
+import '../../shared/widgets/frenlo_card.dart';
 import '../../shared/utils/snackbar_helper.dart';
 
 class HelpSupportScreen extends StatelessWidget {
@@ -37,7 +37,7 @@ class HelpSupportScreen extends StatelessWidget {
             const SizedBox(height: AppDimensions.xl),
 
             // ── FAQ Section ──
-            GrowboxCard(
+            FrenloCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -65,7 +65,7 @@ class HelpSupportScreen extends StatelessWidget {
             const SizedBox(height: AppDimensions.xl),
 
             // ── Contact Support ──
-            GrowboxCard(
+            FrenloCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -115,7 +115,7 @@ class HelpSupportScreen extends StatelessWidget {
             const SizedBox(height: AppDimensions.xl),
 
             // ── App Info ──
-            GrowboxCard(
+            FrenloCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

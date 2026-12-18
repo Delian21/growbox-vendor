@@ -4,9 +4,9 @@ import 'package:provider/provider.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 import '../../app/providers/orders_provider.dart';
-import '../../shared/widgets/growbox_status_pill.dart';
-import '../../shared/widgets/growbox_button.dart';
-import '../../shared/widgets/growbox_card.dart';
+import '../../shared/widgets/frenlo_status_pill.dart';
+import '../../shared/widgets/frenlo_button.dart';
+import '../../shared/widgets/frenlo_card.dart';
 import '../../data/models/order.dart';
 import '../../data/mock/mock_images.dart';
 import '../../core/utils/formatters.dart';
@@ -90,13 +90,13 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ),
                   if (!isPhone) ...[
                     const SizedBox(width: AppDimensions.md),
-                    GrowboxStatusPill(status: order.status.name),
+                    FrenloStatusPill(status: order.status.name),
                   ],
                 ],
               ),
               const SizedBox(height: 4),
               if (isPhone) ...[
-                GrowboxStatusPill(status: order.status.name),
+                FrenloStatusPill(status: order.status.name),
                 const SizedBox(height: AppDimensions.sm),
               ],
               // The Column already constrains the width, so this long date
@@ -153,7 +153,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   }
 
   Widget _buildOrderItemsCard(BuildContext context, bool isDark, Order order) {
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -266,7 +266,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   }
 
   Widget _buildCustomerCard(bool isDark, Order order) {
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -347,7 +347,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   }
 
   Widget _buildStatusUpdateCard(BuildContext context, bool isDark, Order order) {
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -375,7 +375,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         return Row(
           children: [
             Expanded(
-              child: GrowboxButton(
+              child: FrenloButton(
                 label: 'Accept Order',
                 onPressed: () => _acceptOrder(context, order),
                 isExpanded: true,
@@ -384,11 +384,11 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             ),
             const SizedBox(width: AppDimensions.md),
             Expanded(
-              child: GrowboxButton(
+              child: FrenloButton(
                 label: 'Reject',
                 onPressed: () => _rejectOrder(context, order),
                 isExpanded: true,
-                variant: GrowboxButtonVariant.danger,
+                variant: FrenloButtonVariant.danger,
                 icon: Icons.cancel_outlined,
               ),
             ),
@@ -398,7 +398,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
       case OrderStatus.accepted:
         return Column(
           children: [
-            GrowboxButton(
+            FrenloButton(
               label: 'Start Preparing',
               onPressed: () => _advanceStatus(context, order, OrderStatus.preparing),
               isExpanded: true,
@@ -412,7 +412,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
       case OrderStatus.preparing:
         return Column(
           children: [
-            GrowboxButton(
+            FrenloButton(
               label: 'Mark as Ready',
               onPressed: () => _advanceStatus(context, order, OrderStatus.ready),
               isExpanded: true,
@@ -426,7 +426,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
       case OrderStatus.ready:
         return Column(
           children: [
-            GrowboxButton(
+            FrenloButton(
               label: 'Mark as Completed',
               onPressed: () => _advanceStatus(context, order, OrderStatus.completed),
               isExpanded: true,
@@ -796,7 +796,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             ),
           ),
           const SizedBox(height: AppDimensions.md),
-          GrowboxButton(
+          FrenloButton(
             label: 'Back to Orders',
             onPressed: () => context.go('/orders'),
           ),

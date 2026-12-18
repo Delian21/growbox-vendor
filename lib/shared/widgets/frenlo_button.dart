@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 
-enum GrowboxButtonVariant {
+enum FrenloButtonVariant {
   primary,
   secondary,
   outline,
@@ -12,20 +12,20 @@ enum GrowboxButtonVariant {
   dangerOutline,
 }
 
-class GrowboxButton extends StatefulWidget {
+class FrenloButton extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
-  final GrowboxButtonVariant variant;
+  final FrenloButtonVariant variant;
   final IconData? icon;
   final bool isLoading;
   final bool isExpanded;
   final double? width;
 
-  const GrowboxButton({
+  const FrenloButton({
     super.key,
     required this.label,
     this.onPressed,
-    this.variant = GrowboxButtonVariant.primary,
+    this.variant = FrenloButtonVariant.primary,
     this.icon,
     this.isLoading = false,
     this.isExpanded = false,
@@ -33,10 +33,10 @@ class GrowboxButton extends StatefulWidget {
   });
 
   @override
-  State<GrowboxButton> createState() => _GrowboxButtonState();
+  State<FrenloButton> createState() => _FrenloButtonState();
 }
 
-class _GrowboxButtonState extends State<GrowboxButton>
+class _FrenloButtonState extends State<FrenloButton>
     with SingleTickerProviderStateMixin {
   bool _isHovered = false;
   bool _isPressed = false;
@@ -97,77 +97,77 @@ class _GrowboxButtonState extends State<GrowboxButton>
   ({Color bg, Color fg}) get _colors {
     if (!_isEnabled) {
       return switch (widget.variant) {
-        GrowboxButtonVariant.primary => (bg: _disabledBg, fg: _disabledFg),
-        GrowboxButtonVariant.secondary =>
+        FrenloButtonVariant.primary => (bg: _disabledBg, fg: _disabledFg),
+        FrenloButtonVariant.secondary =>
           (bg: _secondaryDisabledBg, fg: _secondaryDisabledFg),
-        GrowboxButtonVariant.outline =>
+        FrenloButtonVariant.outline =>
           (bg: Colors.transparent, fg: AppColors.textTertiary),
-        GrowboxButtonVariant.text =>
+        FrenloButtonVariant.text =>
           (bg: Colors.transparent, fg: AppColors.textTertiary),
-        GrowboxButtonVariant.danger =>
+        FrenloButtonVariant.danger =>
           (bg: _dangerDisabledBg, fg: _dangerDisabledFg),
         // Ghost destructive: no fill, muted label (matches outline's disabled).
-        GrowboxButtonVariant.dangerOutline =>
+        FrenloButtonVariant.dangerOutline =>
           (bg: Colors.transparent, fg: AppColors.textTertiary),
       };
     }
 
     if (_isPressed) {
       return switch (widget.variant) {
-        GrowboxButtonVariant.primary => (bg: _pressedBg, fg: _pressedFg),
-        GrowboxButtonVariant.secondary =>
+        FrenloButtonVariant.primary => (bg: _pressedBg, fg: _pressedFg),
+        FrenloButtonVariant.secondary =>
           (bg: _secondaryPressedBg, fg: _secondaryFg),
-        GrowboxButtonVariant.outline =>
+        FrenloButtonVariant.outline =>
           (bg: AppColors.border, fg: AppColors.primary),
-        GrowboxButtonVariant.text =>
+        FrenloButtonVariant.text =>
           (bg: AppColors.surfaceVariant, fg: AppColors.primary),
-        GrowboxButtonVariant.danger =>
+        FrenloButtonVariant.danger =>
           (bg: _dangerPressedBg, fg: _dangerFg),
-        GrowboxButtonVariant.dangerOutline =>
+        FrenloButtonVariant.dangerOutline =>
           (bg: AppColors.errorLight, fg: AppColors.error),
       };
     }
 
     if (_isHovered) {
       return switch (widget.variant) {
-        GrowboxButtonVariant.primary => (bg: _hoverBg, fg: _hoverFg),
-        GrowboxButtonVariant.secondary =>
+        FrenloButtonVariant.primary => (bg: _hoverBg, fg: _hoverFg),
+        FrenloButtonVariant.secondary =>
           (bg: _secondaryHoverBg, fg: _secondaryFg),
-        GrowboxButtonVariant.outline =>
+        FrenloButtonVariant.outline =>
           (bg: AppColors.primarySurface, fg: AppColors.primary),
-        GrowboxButtonVariant.text =>
+        FrenloButtonVariant.text =>
           (bg: AppColors.primarySurface, fg: AppColors.primary),
-        GrowboxButtonVariant.danger =>
+        FrenloButtonVariant.danger =>
           (bg: _dangerHoverBg, fg: _dangerFg),
-        GrowboxButtonVariant.dangerOutline =>
+        FrenloButtonVariant.dangerOutline =>
           (bg: AppColors.errorLight, fg: AppColors.error),
       };
     }
 
     // Default state
     return switch (widget.variant) {
-      GrowboxButtonVariant.primary => (bg: _defaultBg, fg: _defaultFg),
-      GrowboxButtonVariant.secondary => (bg: _secondaryBg, fg: _secondaryFg),
-      GrowboxButtonVariant.outline =>
-        (bg: Colors.transparent, fg: AppColors.primary),      GrowboxButtonVariant.text =>
+      FrenloButtonVariant.primary => (bg: _defaultBg, fg: _defaultFg),
+      FrenloButtonVariant.secondary => (bg: _secondaryBg, fg: _secondaryFg),
+      FrenloButtonVariant.outline =>
+        (bg: Colors.transparent, fg: AppColors.primary),      FrenloButtonVariant.text =>
         (bg: Colors.transparent, fg: AppColors.primary),
-      GrowboxButtonVariant.danger =>
+      FrenloButtonVariant.danger =>
         (bg: _dangerBg, fg: _dangerFg),
       // Ghost destructive: transparent fill + red label, red outline below.
-      GrowboxButtonVariant.dangerOutline =>
+      FrenloButtonVariant.dangerOutline =>
         (bg: Colors.transparent, fg: AppColors.error),
     };
   }
 
   /// Accent for the two outlined variants — red for destructive, green otherwise.
   Color get _outlineAccent =>
-      widget.variant == GrowboxButtonVariant.dangerOutline
+      widget.variant == FrenloButtonVariant.dangerOutline
           ? AppColors.error
           : AppColors.primary;
 
   BoxBorder? get _boxBorder {
-    if (widget.variant != GrowboxButtonVariant.outline &&
-        widget.variant != GrowboxButtonVariant.dangerOutline) {
+    if (widget.variant != FrenloButtonVariant.outline &&
+        widget.variant != FrenloButtonVariant.dangerOutline) {
       return null;
     }
     if (!_isEnabled) {
@@ -187,9 +187,9 @@ class _GrowboxButtonState extends State<GrowboxButton>
 
   double get _elevation {
     if (!_isEnabled ||
-        widget.variant == GrowboxButtonVariant.outline ||
-        widget.variant == GrowboxButtonVariant.dangerOutline ||
-        widget.variant == GrowboxButtonVariant.text) {
+        widget.variant == FrenloButtonVariant.outline ||
+        widget.variant == FrenloButtonVariant.dangerOutline ||
+        widget.variant == FrenloButtonVariant.text) {
       return 0;
     }
     if (_isPressed) return 0;
@@ -198,7 +198,7 @@ class _GrowboxButtonState extends State<GrowboxButton>
   }
 
   Color get _shadowColor {
-    if (widget.variant == GrowboxButtonVariant.danger) {
+    if (widget.variant == FrenloButtonVariant.danger) {
       return _dangerBg.withAlpha(_isHovered ? 50 : 30);
     }
     return _defaultBg.withAlpha(_isHovered ? 50 : 30);

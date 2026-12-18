@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:frenlo_vendor/shared/widgets/growbox_responsive_grid.dart';
+import 'package:frenlo_vendor/shared/widgets/frenlo_responsive_grid.dart';
 
 Widget _host(List<ResponsiveGridItem> items) {
   return MaterialApp(
     home: Scaffold(
       body: SingleChildScrollView(
-        child: GrowboxResponsiveGrid(items: items),
+        child: FrenloResponsiveGrid(items: items),
       ),
     ),
   );

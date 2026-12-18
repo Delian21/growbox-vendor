@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'dart:ui';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../shared/widgets/growbox_button.dart';
-import '../../shared/widgets/growbox_text_field.dart';
+import '../../shared/widgets/frenlo_button.dart';
+import '../../shared/widgets/frenlo_text_field.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -103,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           const SizedBox(height: 32),
 
                           // ── Email ──
-                          GrowboxTextField(
+                          FrenloTextField(
                             label: 'Email Address',
                             hint: 'vendor@growbox.com',
                             controller: _emailController,
@@ -125,7 +125,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           const SizedBox(height: 16),
 
                           // ── Password ──
-                          GrowboxTextField(
+                          FrenloTextField(
                             label: 'Password',
                             hint: 'Enter your password',
                             controller: _passwordController,
@@ -167,7 +167,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           const SizedBox(height: 8),
 
                           // ── Login Button ──
-                          GrowboxButton(
+                          FrenloButton(
                             label: 'Log In',
                             onPressed: _isLoading ? null : _handleLogin,
                             isExpanded: true,

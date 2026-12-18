@@ -1,14 +1,14 @@
 class SalesSummary {
   final double totalSales;
   final double vendorEarnings;
-  final double growboxCommission;
+  final double frenloCommission;
   final int completedOrders;
   final int totalOrders;
 
   const SalesSummary({
     required this.totalSales,
     required this.vendorEarnings,
-    required this.growboxCommission,
+    required this.frenloCommission,
     required this.completedOrders,
     required this.totalOrders,
   });

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../shared/widgets/growbox_button.dart';
+import '../../shared/widgets/frenlo_button.dart';
 
 /// Full-screen status shown when a store has been suspended (S61).
 ///
@@ -198,7 +198,7 @@ class _SuspendedStoreScreenState extends State<SuspendedStoreScreen>
                     const SizedBox(height: 32),
 
                     // ── Contact support (primary action) ──
-                    GrowboxButton(
+                    FrenloButton(
                       label: 'Contact Support',
                       onPressed: () {
                         // TODO: Navigate to support or open email

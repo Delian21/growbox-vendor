@@ -9,14 +9,14 @@ import '../../core/constants/app_dimensions.dart';
 import '../../core/utils/formatters.dart';
 import '../../app/providers/sales_provider.dart';
 import '../../data/models/sales_data.dart';
-import '../../shared/widgets/growbox_card.dart';
-import '../../shared/widgets/growbox_filter_chip.dart';
-import '../../shared/widgets/growbox_page_header.dart';
-import '../../shared/widgets/growbox_status_pill.dart';
-import '../../shared/widgets/growbox_table.dart';
-import '../../shared/widgets/growbox_table_action.dart';
-import '../../shared/widgets/growbox_empty_state.dart';
-import '../../shared/widgets/growbox_responsive_grid.dart';
+import '../../shared/widgets/frenlo_card.dart';
+import '../../shared/widgets/frenlo_filter_chip.dart';
+import '../../shared/widgets/frenlo_page_header.dart';
+import '../../shared/widgets/frenlo_status_pill.dart';
+import '../../shared/widgets/frenlo_table.dart';
+import '../../shared/widgets/frenlo_table_action.dart';
+import '../../shared/widgets/frenlo_empty_state.dart';
+import '../../shared/widgets/frenlo_responsive_grid.dart';
 
 class SalesScreen extends StatelessWidget {
   const SalesScreen({super.key});
@@ -36,7 +36,7 @@ class SalesScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const GrowboxPageHeader(
+          const FrenloPageHeader(
             // The table lists pending transactions too, so the subtitle must
             // not imply every row is revenue.
             subtitle:
@@ -75,7 +75,7 @@ class SalesScreen extends StatelessWidget {
           final period = periods[index];
           final isSelected = provider.selectedPeriod == period.value;
 
-          return GrowboxFilterChip(
+          return FrenloFilterChip(
             label: period.label,
             selected: isSelected,
             onSelected: (_) => provider.setPeriod(period.value),
@@ -114,7 +114,7 @@ class SalesScreen extends StatelessWidget {
       ),
       _SummaryCard(
         title: 'Commission',
-        value: formatCurrency(summary.growboxCommission),
+        value: formatCurrency(summary.frenloCommission),
         icon: Icons.payments_outlined,
       ),
     ];
@@ -125,7 +125,7 @@ class SalesScreen extends StatelessWidget {
         _buildPrimaryCard(
             context, primary, isDark, sparkSpots, sparkDelta, sparkFirstPeriod, period),
         const SizedBox(height: AppDimensions.lg),
-        GrowboxResponsiveGrid(
+        FrenloResponsiveGrid(
           items: [
             ResponsiveGridItem(
               _buildSummaryCard(context, cards[0], isDark),
@@ -162,7 +162,7 @@ class SalesScreen extends StatelessWidget {
     final minY = hasSpark ? sparkSpots.map((s) => s.y).reduce((a, b) => a < b ? a : b) : 0.0;
     final maxY = hasSpark ? sparkSpots.map((s) => s.y).reduce((a, b) => a > b ? a : b) : 1.0;
 
-    return GrowboxCard(
+    return FrenloCard(
       padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -360,7 +360,7 @@ class SalesScreen extends StatelessWidget {
   }
 
   Widget _buildSummaryCard(BuildContext context, _SummaryCard card, bool isDark) {
-    return GrowboxCard(
+    return FrenloCard(
       padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -415,7 +415,7 @@ class SalesScreen extends StatelessWidget {
     final pending = total - completed;
     final pct = total > 0 ? (completed / total * 100).round() : 0;
 
-    return GrowboxCard(
+    return FrenloCard(
       padding: const EdgeInsets.all(14),
       child: Stack(
         clipBehavior: Clip.none,
@@ -521,7 +521,7 @@ class SalesScreen extends StatelessWidget {
         : 0.0;
     final axis = _niceAxis(maxAmount);
 
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -664,8 +664,8 @@ class SalesScreen extends StatelessWidget {
     final provider = context.watch<SalesProvider>();
     final transactions = provider.transactions;
 
-    if (transactions.isEmpty) {        return GrowboxCard(
-          child: GrowboxEmptyState(
+    if (transactions.isEmpty) {        return FrenloCard(
+          child: FrenloEmptyState(
             icon: Icons.receipt_long_outlined,
             title: 'No transactions yet',
             subtitle: 'Orders appear here as transactions while they progress.',
@@ -687,14 +687,14 @@ class SalesScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppDimensions.sm),
-        GrowboxCard(
+        FrenloCard(
           padding: EdgeInsets.zero,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (!isMobile) ...[
                 _buildTableHeader(isDark),
-                GrowboxTable.headerDivider(isDark),
+                FrenloTable.headerDivider(isDark),
               ],
               ...transactions.map((txn) => _buildTransactionRow(context, txn, isDark)),
             ],
@@ -705,19 +705,19 @@ class SalesScreen extends StatelessWidget {
   }
 
   Widget _buildTableHeader(bool isDark) {
-    return GrowboxTable.headerRow(
+    return FrenloTable.headerRow(
       children: [
-        Expanded(flex: 2, child: GrowboxTable.headerCell('Transaction', isDark)),
-        Expanded(flex: 2, child: GrowboxTable.headerCell('Order', isDark)),
-        Expanded(flex: 3, child: GrowboxTable.headerCell('Product', isDark)),
-        Expanded(flex: 1, child: GrowboxTable.headerCell('Qty', isDark)),
-        Expanded(flex: 2, child: GrowboxTable.headerCell('Amount', isDark)),
+        Expanded(flex: 2, child: FrenloTable.headerCell('Transaction', isDark)),
+        Expanded(flex: 2, child: FrenloTable.headerCell('Order', isDark)),
+        Expanded(flex: 3, child: FrenloTable.headerCell('Product', isDark)),
+        Expanded(flex: 1, child: FrenloTable.headerCell('Qty', isDark)),
+        Expanded(flex: 2, child: FrenloTable.headerCell('Amount', isDark)),
         Container(
           constraints: const BoxConstraints(minWidth: 100),
-          child: GrowboxTable.headerCell('Status', isDark),
+          child: FrenloTable.headerCell('Status', isDark),
         ),
         const SizedBox(width: 12),
-        SizedBox(width: 80, child: GrowboxTable.headerCell('Date', isDark)),
+        SizedBox(width: 80, child: FrenloTable.headerCell('Date', isDark)),
         // Trailing Actions heading, right-aligned over the reserved cell
         // — the same treatment as the Dashboard and Orders tables.
         const SizedBox(width: AppDimensions.md),
@@ -725,7 +725,7 @@ class SalesScreen extends StatelessWidget {
           width: _actionsColWidth,
           child: Align(
             alignment: Alignment.centerRight,
-            child: GrowboxTable.headerCell('Actions', isDark),
+            child: FrenloTable.headerCell('Actions', isDark),
           ),
         ),
       ],
@@ -737,7 +737,7 @@ class SalesScreen extends StatelessWidget {
 
     // Mobile: Card layout
     if (isMobile) {
-      return GrowboxTable.row(
+      return FrenloTable.row(
         isDark: isDark,
         mobile: true,
         child: Column(
@@ -750,7 +750,7 @@ class SalesScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [                        Text(
                           txn.productName,
-                          style: GrowboxTable.strongStyle(isDark),
+                          style: FrenloTable.strongStyle(isDark),
                         ),
                       const SizedBox(height: 2),
                       // Wrap, not Row: at 320px the transaction id plus the
@@ -763,7 +763,7 @@ class SalesScreen extends StatelessWidget {
                         children: [
                           Text(
                             txn.id,
-                            style: GrowboxTable.metaStyle(isDark),
+                            style: FrenloTable.metaStyle(isDark),
                           ),
                           // Order ID links through to the order details.
                           _orderLink(context, txn.orderId, isDark, fontSize: 12),
@@ -772,7 +772,7 @@ class SalesScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                GrowboxStatusPill(status: txn.status),
+                FrenloStatusPill(status: txn.status),
               ],
             ),
             const SizedBox(height: AppDimensions.sm),
@@ -786,7 +786,7 @@ class SalesScreen extends StatelessWidget {
                     'Qty: ${txn.quantity} ${txn.unit}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GrowboxTable.metaStyle(isDark),
+                    style: FrenloTable.metaStyle(isDark),
                   ),
                 ),
                 const SizedBox(width: AppDimensions.md),
@@ -795,7 +795,7 @@ class SalesScreen extends StatelessWidget {
                     formatCurrency(txn.totalAmount),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GrowboxTable.strongStyle(isDark),
+                    style: FrenloTable.strongStyle(isDark),
                   ),
                 ),
                 const Spacer(),
@@ -805,7 +805,7 @@ class SalesScreen extends StatelessWidget {
                     maxLines: 1,
                     textAlign: TextAlign.end,
                     overflow: TextOverflow.ellipsis,
-                    style: GrowboxTable.metaStyle(isDark),
+                    style: FrenloTable.metaStyle(isDark),
                   ),
                 ),
               ],
@@ -829,7 +829,7 @@ class SalesScreen extends StatelessWidget {
     }
 
     // Desktop: Table row
-    return GrowboxTable.row(
+    return FrenloTable.row(
       isDark: isDark,
       child: Row(
         children: [
@@ -837,7 +837,7 @@ class SalesScreen extends StatelessWidget {
             flex: 2,
             child: Text(
               txn.id,
-              style: GrowboxTable.strongStyle(isDark),
+              style: FrenloTable.strongStyle(isDark),
             ),
           ),
           Expanded(
@@ -851,11 +851,11 @@ class SalesScreen extends StatelessWidget {
               children: [
                 Text(
                   txn.productName,
-                  style: GrowboxTable.secondaryStyle(isDark),
+                  style: FrenloTable.secondaryStyle(isDark),
                 ),
                 Text(
                   '${formatCurrency(txn.unitPrice)} / ${txn.unit}',
-                  style: GrowboxTable.mutedStyle(isDark),
+                  style: FrenloTable.mutedStyle(isDark),
                 ),
               ],
             ),
@@ -864,7 +864,7 @@ class SalesScreen extends StatelessWidget {
             flex: 1,
             child: Text(
               '${txn.quantity} ${txn.unit}',
-              style: GrowboxTable.secondaryStyle(isDark),
+              style: FrenloTable.secondaryStyle(isDark),
             ),
           ),
           Expanded(
@@ -875,7 +875,7 @@ class SalesScreen extends StatelessWidget {
               children: [
                 Text(
                   formatCurrency(txn.totalAmount),
-                  style: GrowboxTable.strongStyle(isDark),
+                  style: FrenloTable.strongStyle(isDark),
                 ),
                 if (!_isCounted(txn))
                   Text(
@@ -893,14 +893,14 @@ class SalesScreen extends StatelessWidget {
           ),
           Container(
             constraints: const BoxConstraints(minWidth: 100),
-            child: GrowboxStatusPill(status: txn.status),
+            child: FrenloStatusPill(status: txn.status),
           ),
           const SizedBox(width: 12),
           SizedBox(
             width: 80,
             child: Text(
               _formatDate(txn.date),
-              style: GrowboxTable.metaStyle(isDark),
+              style: FrenloTable.metaStyle(isDark),
             ),
           ),
           // Reserved Actions cell on EVERY row, right-aligned like the
@@ -912,9 +912,9 @@ class SalesScreen extends StatelessWidget {
             width: _actionsColWidth,
             child: Align(
               alignment: Alignment.centerRight,
-              child: GrowboxTableAction(
+              child: FrenloTableAction(
                 label: 'View',
-                variant: GrowboxTableActionVariant.neutral,
+                variant: FrenloTableActionVariant.neutral,
                 onTap: () =>
                     context.go('/orders/${Uri.encodeComponent(txn.orderId)}'),
               ),

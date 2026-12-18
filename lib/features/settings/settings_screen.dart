@@ -3,8 +3,8 @@ import 'package:provider/provider.dart';
 import '../../app/providers/auth_provider.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../shared/widgets/growbox_card.dart';
-import '../../shared/widgets/growbox_button.dart';
+import '../../shared/widgets/frenlo_card.dart';
+import '../../shared/widgets/frenlo_button.dart';
 import '../../shared/widgets/account_card.dart';
 import '../../shared/widgets/confirm_dialog.dart';
 import '../../shared/utils/snackbar_helper.dart';
@@ -241,7 +241,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _buildSidebar(bool isDark) {
-    return GrowboxCard(
+    return FrenloCard(
       padding: const EdgeInsets.all(AppDimensions.sm),
       child: Column(
         children: [
@@ -342,7 +342,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _buildBusinessProfileCard(bool isDark) {
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -476,7 +476,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: AppDimensions.xl),
           Align(
             alignment: Alignment.centerRight,
-            child: GrowboxButton(
+            child: FrenloButton(
               label: 'Save Changes',
               icon: Icons.save_outlined,
               onPressed: () {
@@ -492,7 +492,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _buildAccountInfoCard(bool isDark) {
-    return GrowboxCard(
+    return FrenloCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -549,7 +549,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: AppDimensions.xl),
           Align(
             alignment: Alignment.centerRight,
-            child: GrowboxButton(
+            child: FrenloButton(
               label: 'Save Changes',
               icon: Icons.save_outlined,
               onPressed: () {
@@ -568,7 +568,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   // ── ACCOUNT SECURITY ──
   // ══════════════════════════════════════════
   Widget _buildAccountSecurity(bool isDark) {
-    return GrowboxCard(
+    return FrenloCard(
       key: const ValueKey('account_security'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -623,7 +623,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   // ── NOTIFICATION PREFERENCES ──
   // ══════════════════════════════════════════
   Widget _buildNotificationPreferences(bool isDark) {
-    return GrowboxCard(
+    return FrenloCard(
       key: const ValueKey('notification_preferences'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -671,7 +671,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: AppDimensions.xl),
           Align(
             alignment: Alignment.centerRight,
-            child: GrowboxButton(
+            child: FrenloButton(
               label: 'Save Preferences',
               icon: Icons.save_outlined,
               onPressed: () {},
@@ -686,7 +686,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   // ── PAYOUT SETTINGS ──
   // ══════════════════════════════════════════
   Widget _buildPayoutSettings(bool isDark) {
-    return GrowboxCard(
+    return FrenloCard(
       key: const ValueKey('payout_settings'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -745,7 +745,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   // ── MANAGE STAFF ──
   // ══════════════════════════════════════════
   Widget _buildManageStaff(bool isDark) {
-    return GrowboxCard(
+    return FrenloCard(
       key: const ValueKey('manage_staff'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -762,7 +762,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ),
               ),
-              GrowboxButton(
+              FrenloButton(
                 label: 'Add Staff',
                 icon: Icons.person_add_outlined,
                 onPressed: () {},
@@ -797,7 +797,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // ── FAQ Section ──
-        GrowboxCard(
+        FrenloCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -825,7 +825,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         const SizedBox(height: AppDimensions.xl),
 
         // ── Contact Support ──
-        GrowboxCard(
+        FrenloCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -875,7 +875,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         const SizedBox(height: AppDimensions.xl),
 
         // ── App Info ──
-        GrowboxCard(
+        FrenloCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

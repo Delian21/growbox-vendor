@@ -5,8 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 import '../../app/providers/store_provider.dart';
-import '../../shared/widgets/growbox_button.dart';
-import '../../shared/widgets/growbox_text_field.dart';
+import '../../shared/widgets/frenlo_button.dart';
+import '../../shared/widgets/frenlo_text_field.dart';
 import 'onboarding_layout.dart';
 
 class BusinessInfoScreen extends StatefulWidget {
@@ -73,7 +73,7 @@ class _BusinessInfoScreenState extends State<BusinessInfoScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // ── Business Name ──
-            GrowboxTextField(
+            FrenloTextField(
               label: 'Business Name',
               hint: 'Green Harvest Farms',
               controller: _nameController,
@@ -86,7 +86,7 @@ class _BusinessInfoScreenState extends State<BusinessInfoScreen> {
             const SizedBox(height: 20),
 
             // ── Description ──
-            GrowboxTextField(
+            FrenloTextField(
               label: 'Business Description',
               hint: 'We supply fresh farm products directly from our farm to customers.',
               controller: _descriptionController,
@@ -225,7 +225,7 @@ class _BusinessInfoScreenState extends State<BusinessInfoScreen> {
             // ── Continue Button ──
             Align(
               alignment: Alignment.centerRight,
-              child: GrowboxButton(
+              child: FrenloButton(
                 label: 'Continue',
                 onPressed: _handleContinue,
                 icon: Icons.arrow_forward,

@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
-import 'growbox_button.dart';
+import 'frenlo_button.dart';
 
 /// An animated empty state placeholder with icon, title, subtitle, and optional action.
 ///
 /// Wraps everything in a subtle fade + scale entrance animation so the
 /// empty state feels alive rather than static.
-class GrowboxEmptyState extends StatefulWidget {
+class FrenloEmptyState extends StatefulWidget {
   final IconData icon;
   final String title;
   final String subtitle;
   final String? actionLabel;
   final VoidCallback? onAction;
 
-  const GrowboxEmptyState({
+  const FrenloEmptyState({
     super.key,
     required this.icon,
     required this.title,
@@ -23,10 +23,10 @@ class GrowboxEmptyState extends StatefulWidget {
   });
 
   @override
-  State<GrowboxEmptyState> createState() => _GrowboxEmptyStateState();
+  State<FrenloEmptyState> createState() => _FrenloEmptyStateState();
 }
 
-class _GrowboxEmptyStateState extends State<GrowboxEmptyState>
+class _FrenloEmptyStateState extends State<FrenloEmptyState>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
@@ -151,7 +151,7 @@ class _GrowboxEmptyStateState extends State<GrowboxEmptyState>
                   if (widget.actionLabel != null &&
                       widget.onAction != null) ...[
                     const SizedBox(height: 28),
-                    GrowboxButton(
+                    FrenloButton(
                       label: widget.actionLabel!,
                       onPressed: widget.onAction,
                       icon: Icons.add,

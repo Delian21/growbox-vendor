@@ -7,12 +7,12 @@ import 'package:provider/provider.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 import '../../core/constants/category_colors.dart';
-import '../../shared/widgets/growbox_badge.dart';
-import '../../shared/widgets/growbox_button.dart';
-import '../../shared/widgets/growbox_card.dart';
-import '../../shared/widgets/growbox_empty_state.dart';
-import '../../shared/widgets/growbox_filter_chip.dart';
-import '../../shared/widgets/growbox_page_header.dart';
+import '../../shared/widgets/frenlo_badge.dart';
+import '../../shared/widgets/frenlo_button.dart';
+import '../../shared/widgets/frenlo_card.dart';
+import '../../shared/widgets/frenlo_empty_state.dart';
+import '../../shared/widgets/frenlo_filter_chip.dart';
+import '../../shared/widgets/frenlo_page_header.dart';
 import '../../shared/utils/snackbar_helper.dart';
 import '../../app/providers/products_provider.dart';
 import 'product_catalog.dart';
@@ -124,7 +124,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
     final provider = context.watch<ProductsProvider>();
     // The top bar already names the page ("Products"); the shared header
     // carries the count line only — plus the page's actions on the right.
-    return GrowboxPageHeader(
+    return FrenloPageHeader(
       subtitle: '${provider.products.length} products listed',
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
@@ -132,7 +132,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
           if (!isMobile) ...[
             // The old floating Add Product, now parked beside the view toggle
             // where it can't cover a product card.
-            GrowboxButton(
+            FrenloButton(
               label: 'Add Product',
               icon: Icons.add,
               onPressed: () => _showAddProductSheet(context),
@@ -166,7 +166,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
   }
 
   Widget _buildSearchBar(BuildContext context, bool isDark) {
-    return GrowboxCard(
+    return FrenloCard(
       padding: const EdgeInsets.symmetric(horizontal: AppDimensions.lg, vertical: AppDimensions.sm),
       borderColor: isDark ? AppColors.darkBorder : AppColors.border,
       borderWidth: 1,
@@ -214,7 +214,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
     Widget chipAt(int index) {
       final isSelected = _selectedFilter == filters[index];
       final categoryColor = CategoryColors.forCategory(filters[index]);
-      return GrowboxFilterChip(
+      return FrenloFilterChip(
         avatar: categoryColor == null
             ? null
             : Container(
@@ -286,8 +286,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
 
     // Show empty state if no results
     if (visible.isEmpty) {
-      return GrowboxCard(
-        child: GrowboxEmptyState(
+      return FrenloCard(
+        child: FrenloEmptyState(
           icon: Icons.search_off_outlined,
           title: 'No products found',
           subtitle: 'Try adjusting your search or filters',
@@ -460,7 +460,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
         scale: isTapped ? 0.95 : 1.0,
         duration: const Duration(milliseconds: 150),
         curve: Curves.easeOutCubic,
-        child: GrowboxCard(
+        child: FrenloCard(
       padding: EdgeInsets.zero,
       clipBehavior: Clip.hardEdge,
       // 1px border in BOTH themes (only the color swaps) so the white
@@ -482,7 +482,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
               iconSize: 48,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(AppDimensions.radiusLg)),
               actions: _buildImageActionsOverlay(context, p, isDark),
-              badge: p.isLowStock ? const GrowboxBadge.error(label: 'Low stock', isSmall: true) : null,
+              badge: p.isLowStock ? const FrenloBadge.error(label: 'Low stock', isSmall: true) : null,
             ),
           ),
           Expanded(
@@ -572,7 +572,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
         curve: Curves.easeOutCubic,
         child: Padding(
           padding: const EdgeInsets.only(bottom: AppDimensions.md),
-          child: GrowboxCard(
+          child: FrenloCard(
             padding: const EdgeInsets.fromLTRB(
               AppDimensions.lg,
               AppDimensions.lg,
@@ -590,7 +590,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                     // Tag under the thumb — the name column keeps its width.
                     if (p.isLowStock) ...[
                       const SizedBox(height: 4),
-                      const GrowboxBadge.error(label: 'Low stock', isSmall: true),
+                      const FrenloBadge.error(label: 'Low stock', isSmall: true),
                     ],
                   ],
                 ),
@@ -884,7 +884,7 @@ class _AddProductSheetState extends State<_AddProductSheet> {
               const SizedBox(height: AppDimensions.lg),
               _field('Description', 'Describe your product...', isDark, maxLines: 3, controller: _descriptionController),
               const SizedBox(height: AppDimensions.xl),
-              GrowboxButton(
+              FrenloButton(
                 label: 'Add Product',
                 onPressed: () {
                   final valid = _formKey.currentState!.validate();
@@ -944,7 +944,7 @@ class _AddProductSheetState extends State<_AddProductSheet> {
           runSpacing: 8,
           children: _allCategories.map((cat) {
             final selected = _selectedCategories.contains(cat);
-            return GrowboxFilterChip(
+            return FrenloFilterChip(
               avatar: Container(
                 width: 10,
                 height: 10,
@@ -1137,7 +1137,7 @@ class _EditProductSheetState extends State<ProductEditSheet> {
                     const SizedBox(height: AppDimensions.lg),
                     _field('Description', 'Describe your product...', isDark, maxLines: 3, controller: _descriptionController),
                     const SizedBox(height: AppDimensions.xl),
-                    GrowboxButton(
+                    FrenloButton(
                       label: 'Save Changes',
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {

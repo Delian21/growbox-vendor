@@ -21,7 +21,7 @@ class SalesProvider extends ChangeNotifier {
 
   final OrdersProvider _orders;
 
-  /// Growbox's cut per sale — kept from the original mock rates (10%).
+  /// Frenlo's cut per sale — kept from the original mock rates (10%).
   static const double commissionRate = 0.10;
 
   String _selectedPeriod = 'all';
@@ -129,7 +129,7 @@ class SalesProvider extends ChangeNotifier {
       totalSales: completed.fold<double>(0, (sum, t) => sum + t.totalAmount),
       vendorEarnings:
           completed.fold<double>(0, (sum, t) => sum + t.vendorEarning),
-      growboxCommission:
+      frenloCommission:
           completed.fold<double>(0, (sum, t) => sum + t.commission),
       completedOrders: completed.map((t) => t.orderId).toSet().length,
       totalOrders: inWindow.map((t) => t.orderId).toSet().length,

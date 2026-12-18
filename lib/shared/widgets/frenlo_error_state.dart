@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import 'growbox_button.dart';
+import 'frenlo_button.dart';
 
 /// An animated error state placeholder with error icon, title, subtitle, and retry action.
 ///
-/// Mirrors the GrowboxEmptyState pattern but uses the muted coral error palette
+/// Mirrors the FrenloEmptyState pattern but uses the muted coral error palette
 /// and includes a mandatory retry button.
-class GrowboxErrorState extends StatefulWidget {
+class FrenloErrorState extends StatefulWidget {
   final String title;
   final String subtitle;
   final String retryLabel;
@@ -15,7 +15,7 @@ class GrowboxErrorState extends StatefulWidget {
   final IconData icon;
   final String? details;
 
-  const GrowboxErrorState({
+  const FrenloErrorState({
     super.key,
     this.title = 'Something went wrong',
     this.subtitle = 'We couldn\'t load this content. Please try again.',
@@ -26,10 +26,10 @@ class GrowboxErrorState extends StatefulWidget {
   });
 
   @override
-  State<GrowboxErrorState> createState() => _GrowboxErrorStateState();
+  State<FrenloErrorState> createState() => _FrenloErrorStateState();
 }
 
-class _GrowboxErrorStateState extends State<GrowboxErrorState>
+class _FrenloErrorStateState extends State<FrenloErrorState>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
@@ -175,7 +175,7 @@ class _GrowboxErrorStateState extends State<GrowboxErrorState>
 
                   // ── Retry button ──
                   const SizedBox(height: 28),
-                  GrowboxButton(
+                  FrenloButton(
                     label: widget.retryLabel,
                     onPressed: widget.onRetry,
                     icon: Icons.refresh_rounded,

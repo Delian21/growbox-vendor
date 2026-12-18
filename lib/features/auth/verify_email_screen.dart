@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'dart:ui';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../shared/widgets/growbox_button.dart';
-import '../../shared/widgets/growbox_success_modal.dart';
+import '../../shared/widgets/frenlo_button.dart';
+import '../../shared/widgets/frenlo_success_modal.dart';
 
 class VerifyEmailScreen extends StatefulWidget {
   const VerifyEmailScreen({super.key});
@@ -244,7 +244,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                         const SizedBox(height: 24),
 
                         // ── Verify Button ──
-                        GrowboxButton(
+                        FrenloButton(
                           label: 'Verify',
                           onPressed: _isVerifying ? null : _handleVerify,
                           isExpanded: true,
@@ -282,7 +282,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
     if (!mounted) return;
     setState(() => _isVerifying = false);
 
-    await GrowboxSuccessModal.show(
+    await FrenloSuccessModal.show(
       context: context,
       title: 'Email Verified',
       message:
